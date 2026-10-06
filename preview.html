@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <title>Kaaviyavarshini GitHub README Preview</title>
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     body {
       background-color: #0d1117;
       color: #c9d1d9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.6;
       padding: 40px 20px;
       max-width: 920px;
@@ -20,10 +25,541 @@
     table { width: 100%; border-collapse: collapse; margin: 20px 0; }
     td, th { padding: 12px; border: 1px solid #30363d; }
     img { max-width: 100%; height: auto; vertical-align: middle; }
-    h2 { border-bottom: 1px solid #21262d; padding-bottom: 8px; color: #f0f6fc; }
+    h2 { border-bottom: 1px solid #21262d; padding-bottom: 8px; color: #f0f6fc; font-family: 'JetBrains Mono', monospace; }
     h3 { color: #e6edf3; }
     ul { padding-left: 24px; }
     li { margin-bottom: 8px; }
+
+    /* ======================================================== */
+    /* LIVE CYBER HUD TERMINAL (PITCH BLACK & MONOCHROME 1-BIT)  */
+    /* ======================================================== */
+    .hud-terminal {
+      background: #000000;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+      margin: 28px 0;
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.3s ease;
+    }
+    .hud-terminal:hover {
+      border-color: #404040;
+    }
+
+    /* TOP TITLEBAR */
+    .hud-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #050505;
+      padding: 12px 18px;
+      border-bottom: 1px solid #1c1c1c;
+    }
+    .hud-dots {
+      display: flex;
+      gap: 7px;
+    }
+    .hud-dots .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.2s ease;
+    }
+    .hud-dots .red { background-color: #404040; }
+    .hud-dots .yellow { background-color: #666666; }
+    .hud-dots .green { background-color: #999999; }
+    .hud-titlebar:hover .dot.red { background-color: #ef4444; }
+    .hud-titlebar:hover .dot.yellow { background-color: #eab308; }
+    .hud-titlebar:hover .dot.green { background-color: #22c55e; }
+
+    .hud-cmd {
+      color: #a3a3a3;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+    .hud-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #e5e5e5;
+      letter-spacing: 1px;
+    }
+
+    /* PULSING LIGHT */
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      animation: pulse-glow 2s infinite ease-in-out;
+      display: inline-block;
+    }
+    .pulse-dot.green {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* TABS BAR */
+    .hud-tabs-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #080808;
+      padding: 10px 18px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .hud-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-tab {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid #262626;
+      color: #737373;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-tab:hover {
+      border-color: #737373;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .hud-tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+    }
+    .hud-tab .tab-idx {
+      color: #a3a3a3;
+      font-weight: 600;
+    }
+    .hud-tab.active .tab-idx {
+      color: #ffffff;
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .hud-ctrl-btn {
+      background: #0d0d0d;
+      border: 1px solid #262626;
+      color: #737373;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hud-ctrl-btn:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* PROGRESS TRACK */
+    .hud-progress-track {
+      width: 100%;
+      height: 2px;
+      background: #141414;
+      position: relative;
+    }
+    .hud-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #525252, #ffffff);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* MAIN BODY - TWO COLUMNS */
+    .hud-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: #000000;
+    }
+    @media (max-width: 768px) {
+      .hud-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fade-in {
+      animation: fadeInEffect 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeInEffect {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LEFT: VISUAL.MAP */
+    .hud-visual-pane {
+      background: #050505;
+      border: 1px solid #1f1f1f;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .visual-header, .visual-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #737373;
+    }
+    .vis-tag {
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .vis-aspect {
+      color: #525252;
+      font-size: 10.5px;
+    }
+    .vis-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .vis-modes {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .vis-mode-btn {
+      background: #0d0d0d;
+      border: 1px solid #262626;
+      color: #737373;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .vis-mode-btn:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    .vis-mode-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    .vis-code {
+      color: #737373;
+      font-size: 10.5px;
+    }
+    .vis-live {
+      color: #e5e5e5;
+      font-size: 10.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 5px #ffffff;
+      display: inline-block;
+    }
+
+    /* VIEWPORT FRAME */
+    .visual-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #262626;
+      background: #000000;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+      user-select: none;
+    }
+    #spiralCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      display: block;
+    }
+    #spiralCanvas:active {
+      cursor: grabbing;
+    }
+    .photo-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .photo-container a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+      height: 100%;
+    }
+    .project-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+    .visual-viewport:hover .project-photo {
+      transform: scale(1.03);
+      filter: contrast(1.1) brightness(1.05);
+    }
+
+    /* HUD CORNER BRACKETS */
+    .bracket {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bracket.tl { top: 8px; left: 8px; border-top: 2px solid #ffffff; border-left: 2px solid #ffffff; }
+    .bracket.tr { top: 8px; right: 8px; border-top: 2px solid #ffffff; border-right: 2px solid #ffffff; }
+    .bracket.bl { bottom: 8px; left: 8px; border-bottom: 2px solid #ffffff; border-left: 2px solid #ffffff; }
+    .bracket.br { bottom: 8px; right: 8px; border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff; }
+
+    /* SCANLINE ANIMATION */
+    .scanline-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 35px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+      animation: scanSweep 4s ease-in-out infinite;
+    }
+    @keyframes scanSweep {
+      0% { top: -15%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 115%; opacity: 0; }
+    }
+
+    /* RIGHT: SYSTEM.INFO */
+    .hud-info-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .info-tag {
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .info-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .repo-handle {
+      color: #737373;
+      font-size: 11px;
+    }
+
+    .project-heading-block {
+      border-bottom: 1px solid #1c1c1c;
+      padding-bottom: 8px;
+    }
+    .project-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.3px;
+    }
+    .project-domain {
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      color: #a3a3a3;
+      font-weight: 600;
+    }
+
+    /* DOTTED LEADER ROWS */
+    .hud-table {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hud-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .hud-key {
+      color: #737373;
+      white-space: nowrap;
+    }
+    .hud-dots {
+      flex-grow: 1;
+      border-bottom: 1px dotted #262626;
+      margin: 0 8px;
+    }
+    .hud-val {
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* SHORT DESC BOX */
+    .project-desc-box {
+      background: #080808;
+      border: 1px solid #1f1f1f;
+      border-left: 3px solid #ffffff;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+    .project-desc {
+      color: #d4d4d4;
+      font-size: 12px;
+      line-height: 1.55;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* TECH STACK PILLS */
+    .tech-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tech-badge {
+      background: #0a0a0a;
+      border: 1px solid #262626;
+      color: #d4d4d4;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .tech-badge:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+    }
+
+    /* ACTION ROW */
+    .hud-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+    .btn-run-repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #ffffff;
+      color: #ffffff !important;
+      padding: 7px 15px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none !important;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+    }
+    .btn-run-repo:hover {
+      background: #ffffff;
+      color: #000000 !important;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .btn-run-repo .cmd-prompt {
+      color: #a3a3a3;
+    }
+    .btn-run-repo:hover .cmd-prompt {
+      color: #000000;
+    }
+    .hud-keybind {
+      font-size: 10px;
+      color: #525252;
+      letter-spacing: 0.5px;
+    }
+
+    /* STATUSBAR */
+    .hud-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #050505;
+      padding: 9px 18px;
+      border-top: 1px solid #1a1a1a;
+      font-size: 11px;
+      color: #737373;
+    }
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -69,8 +605,7 @@
 
   <div class="center">
     <h2>my perfect stack</h2>
-
-    <h3>Languages</h3>
+    <br>
     <p>
       <a href="https://www.python.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Python.svg" width="42" height="42" alt="Python" title="Python"></a>&nbsp;&nbsp;
       <a href="https://www.typescriptlang.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/TypeScript.svg" width="42" height="42" alt="TypeScript" title="TypeScript"></a>&nbsp;&nbsp;
@@ -80,51 +615,7 @@
       <a href="https://www.java.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Java.svg" width="42" height="42" alt="Java" title="Java"></a>&nbsp;&nbsp;
       <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/HTML5.svg" width="42" height="42" alt="HTML5" title="HTML5"></a>&nbsp;&nbsp;
       <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/CSS3.svg" width="42" height="42" alt="CSS3" title="CSS3"></a>&nbsp;&nbsp;
-      <a href="https://www.gnu.org/software/bash" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Bash.svg" width="42" height="42" alt="Bash" title="Bash"></a>
-    </p>
-
-    <h3>AI · ML · Algorithms</h3>
-    <p>
-      <a href="https://pytorch.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/PyTorch.svg" width="42" height="42" alt="PyTorch" title="PyTorch"></a>&nbsp;&nbsp;
-      <a href="https://www.tensorflow.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/TensorFlow.svg" width="42" height="42" alt="TensorFlow" title="TensorFlow"></a>&nbsp;&nbsp;
-      <a href="https://scikit-learn.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/scikit-learn.svg" width="42" height="42" alt="scikit-learn" title="scikit-learn"></a>&nbsp;&nbsp;
-      <a href="https://opencv.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/OpenCV.svg" width="42" height="42" alt="OpenCV" title="OpenCV"></a>&nbsp;&nbsp;
-      <a href="https://numpy.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/NumPy.svg" width="42" height="42" alt="NumPy" title="NumPy"></a>&nbsp;&nbsp;
-      <a href="https://pandas.pydata.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Pandas.svg" width="42" height="42" alt="Pandas" title="Pandas"></a>&nbsp;&nbsp;
-      <a href="https://jupyter.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Jupyter.svg" width="42" height="42" alt="Jupyter" title="Jupyter"></a>&nbsp;&nbsp;
-      <a href="https://www.anaconda.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Anaconda.svg" width="42" height="42" alt="Anaconda" title="Anaconda"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/LangChain-0d1117?style=flat-square&logo=langchain&logoColor=aa9bef" alt="LangChain">
-      <img src="https://img.shields.io/badge/Hugging_Face-0d1117?style=flat-square&logo=huggingface&logoColor=aa9bef" alt="Hugging Face">
-      <img src="https://img.shields.io/badge/ONNX_Runtime-0d1117?style=flat-square&logoColor=aa9bef" alt="ONNX">
-      <img src="https://img.shields.io/badge/RAG_Pipelines-0d1117?style=flat-square&logoColor=aa9bef" alt="RAG">
-      <img src="https://img.shields.io/badge/Sentence_Transformers-0d1117?style=flat-square&logoColor=aa9bef" alt="Sentence Transformers">
-      <img src="https://img.shields.io/badge/Kalman_Filter_Fusion-0d1117?style=flat-square&logoColor=aa9bef" alt="Kalman Filter">
-      <img src="https://img.shields.io/badge/PuLP-0d1117?style=flat-square&logoColor=aa9bef" alt="PuLP">
-    </p>
-
-    <h3>Backend & APIs</h3>
-    <p>
-      <a href="https://fastapi.tiangolo.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/FastAPI.svg" width="42" height="42" alt="FastAPI" title="FastAPI"></a>&nbsp;&nbsp;
-      <a href="https://flask.palletsprojects.com" target="_blank"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Flask.png" width="42" height="42" alt="Flask" title="Flask"></a>&nbsp;&nbsp;
-      <a href="https://streamlit.io" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Streamlit.svg" width="42" height="42" alt="Streamlit" title="Streamlit"></a>&nbsp;&nbsp;
-      <a href="https://nodejs.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Node.js.svg" width="42" height="42" alt="Node.js" title="Node.js"></a>&nbsp;&nbsp;
-      <a href="https://www.sqlalchemy.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/SQLAlchemy.svg" width="42" height="42" alt="SQLAlchemy" title="SQLAlchemy"></a>&nbsp;&nbsp;
-      <a href="https://graphql.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/GraphQL.svg" width="42" height="42" alt="GraphQL" title="GraphQL"></a>&nbsp;&nbsp;
-      <a href="https://swagger.io/specification" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/OpenAPI.svg" width="42" height="42" alt="OpenAPI" title="OpenAPI"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/Pydantic_v2-0d1117?style=flat-square&logoColor=aa9bef" alt="Pydantic">
-      <img src="https://img.shields.io/badge/Uvicorn-0d1117?style=flat-square&logoColor=aa9bef" alt="Uvicorn">
-      <img src="https://img.shields.io/badge/Chainlit-0d1117?style=flat-square&logoColor=aa9bef" alt="Chainlit">
-      <img src="https://img.shields.io/badge/Server--Sent_Events-0d1117?style=flat-square&logo=html5&logoColor=aa9bef" alt="SSE">
-      <img src="https://img.shields.io/badge/YouTube_Data_API-0d1117?style=flat-square&logo=youtube&logoColor=aa9bef" alt="YouTube API">
-      <img src="https://img.shields.io/badge/Instagram_API-0d1117?style=flat-square&logo=instagram&logoColor=aa9bef" alt="Instagram API">
-    </p>
-
-    <h3>Frontend & Mobile</h3>
-    <p>
+      <a href="https://www.gnu.org/software/bash" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Bash.svg" width="42" height="42" alt="Bash" title="Bash"></a>&nbsp;&nbsp;
       <a href="https://react.dev" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/React.svg" width="42" height="42" alt="React" title="React"></a>&nbsp;&nbsp;
       <a href="https://nextjs.org" target="_blank"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Next.js.png" width="42" height="42" alt="Next.js" title="Next.js"></a>&nbsp;&nbsp;
       <a href="https://astro.build" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Astro.svg" width="42" height="42" alt="Astro" title="Astro"></a>&nbsp;&nbsp;
@@ -132,92 +623,172 @@
       <a href="https://getbootstrap.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Bootstrap.svg" width="42" height="42" alt="Bootstrap" title="Bootstrap"></a>&nbsp;&nbsp;
       <a href="https://redux.js.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Redux.svg" width="42" height="42" alt="Redux" title="Redux"></a>&nbsp;&nbsp;
       <a href="https://vitejs.dev" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Vite.js.svg" width="42" height="42" alt="Vite" title="Vite"></a>&nbsp;&nbsp;
-      <a href="https://www.figma.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Figma.svg" width="42" height="42" alt="Figma" title="Figma"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/React_Native-0d1117?style=flat-square&logo=react&logoColor=aa9bef" alt="React Native">
-      <img src="https://img.shields.io/badge/Expo-0d1117?style=flat-square&logo=expo&logoColor=aa9bef" alt="Expo">
-      <img src="https://img.shields.io/badge/Leaflet-0d1117?style=flat-square&logo=leaflet&logoColor=aa9bef" alt="Leaflet">
-    </p>
-
-    <h3>Databases & Storage</h3>
-    <p>
+      <a href="https://fastapi.tiangolo.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/FastAPI.svg" width="42" height="42" alt="FastAPI" title="FastAPI"></a>&nbsp;&nbsp;
+      <a href="https://flask.palletsprojects.com" target="_blank"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Flask.png" width="42" height="42" alt="Flask" title="Flask"></a>&nbsp;&nbsp;
+      <a href="https://streamlit.io" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Streamlit.svg" width="42" height="42" alt="Streamlit" title="Streamlit"></a>&nbsp;&nbsp;
+      <a href="https://nodejs.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Node.js.svg" width="42" height="42" alt="Node.js" title="Node.js"></a>&nbsp;&nbsp;
+      <a href="https://www.sqlalchemy.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/SQLAlchemy.svg" width="42" height="42" alt="SQLAlchemy" title="SQLAlchemy"></a>&nbsp;&nbsp;
       <a href="https://www.postgresql.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/PostgresSQL.svg" width="42" height="42" alt="PostgreSQL" title="PostgreSQL"></a>&nbsp;&nbsp;
       <a href="https://www.mysql.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/MySQL.svg" width="42" height="42" alt="MySQL" title="MySQL"></a>&nbsp;&nbsp;
       <a href="https://www.sqlite.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/SQLite.svg" width="42" height="42" alt="SQLite" title="SQLite"></a>&nbsp;&nbsp;
       <a href="https://redis.io" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Redis.svg" width="42" height="42" alt="Redis" title="Redis"></a>&nbsp;&nbsp;
-      <a href="https://www.mongodb.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/MongoDB.svg" width="42" height="42" alt="MongoDB" title="MongoDB"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/Pinecone-0d1117?style=flat-square&logoColor=aa9bef" alt="Pinecone">
-      <img src="https://img.shields.io/badge/MaxMind_GeoLite2-0d1117?style=flat-square&logoColor=aa9bef" alt="MaxMind GeoLite2">
-      <img src="https://img.shields.io/badge/GTFS_Route_Data-0d1117?style=flat-square&logoColor=aa9bef" alt="GTFS">
-    </p>
-
-    <h3>Cloud & DevOps</h3>
-    <p>
+      <a href="https://www.mongodb.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/MongoDB.svg" width="42" height="42" alt="MongoDB" title="MongoDB"></a>&nbsp;&nbsp;
       <a href="https://www.docker.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Docker.svg" width="42" height="42" alt="Docker" title="Docker"></a>&nbsp;&nbsp;
       <a href="https://kubernetes.io" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Kubernetes.svg" width="42" height="42" alt="Kubernetes" title="Kubernetes"></a>&nbsp;&nbsp;
       <a href="https://aws.amazon.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/AWS.svg" width="42" height="42" alt="AWS" title="AWS"></a>&nbsp;&nbsp;
       <a href="https://github.com/features/actions" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/GitHub-Actions.svg" width="42" height="42" alt="GitHub Actions" title="GitHub Actions"></a>&nbsp;&nbsp;
       <a href="https://nginx.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/NGINX.svg" width="42" height="42" alt="NGINX" title="NGINX"></a>&nbsp;&nbsp;
-      <a href="https://www.kernel.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Linux.svg" width="42" height="42" alt="Linux" title="Linux"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/AWS_Bedrock-0d1117?style=flat-square&logo=amazonaws&logoColor=aa9bef" alt="AWS Bedrock">
-      <img src="https://img.shields.io/badge/Docker_Compose-0d1117?style=flat-square&logo=docker&logoColor=aa9bef" alt="Docker Compose">
-      <img src="https://img.shields.io/badge/CloudFront-0d1117?style=flat-square&logo=amazonaws&logoColor=aa9bef">
-      <img src="https://img.shields.io/badge/AWS_IAM-0d1117?style=flat-square&logo=amazonaws&logoColor=aa9bef" alt="AWS IAM">
-      <img src="https://img.shields.io/badge/MQTT_(Paho)-0d1117?style=flat-square&logo=mqtt&logoColor=aa9bef" alt="MQTT">
-      <img src="https://img.shields.io/badge/Eclipse_Mosquitto-0d1117?style=flat-square&logo=eclipsemosquitto&logoColor=aa9bef" alt="Mosquitto">
-    </p>
-
-    <h3>Tools & Ecosystem</h3>
-    <p>
+      <a href="https://www.kernel.org" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Linux.svg" width="42" height="42" alt="Linux" title="Linux"></a>&nbsp;&nbsp;
       <a href="https://git-scm.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Git.svg" width="42" height="42" alt="Git" title="Git"></a>&nbsp;&nbsp;
       <a href="https://github.com" target="_blank"><img src="https://icon.icepanel.io/Technology/png-shadow-512/GitHub.png" width="42" height="42" alt="GitHub" title="GitHub"></a>&nbsp;&nbsp;
       <a href="https://code.visualstudio.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Visual-Studio-Code-%28VS-Code%29.svg" width="42" height="42" alt="VS Code" title="VS Code"></a>&nbsp;&nbsp;
-      <a href="https://www.postman.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Postman.svg" width="42" height="42" alt="Postman" title="Postman"></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/Conventional_Commits-0d1117?style=flat-square&logo=conventionalcommits&logoColor=aa9bef" alt="Conventional Commits">
-      <img src="https://img.shields.io/badge/Mermaid_Diagrams-0d1117?style=flat-square&logo=mermaid&logoColor=aa9bef" alt="Mermaid">
-      <img src="https://img.shields.io/badge/PostHog-0d1117?style=flat-square&logo=posthog&logoColor=aa9bef" alt="PostHog">
+      <a href="https://www.postman.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Postman.svg" width="42" height="42" alt="Postman" title="Postman"></a>&nbsp;&nbsp;
+      <a href="https://www.figma.com" target="_blank"><img src="https://icon.icepanel.io/Technology/svg/Figma.svg" width="42" height="42" alt="Figma" title="Figma"></a>
     </p>
   </div>
 
-  <hr>
-
-  <div class="center">
-    <h2>signals</h2>
-    <table>
-      <tr>
-        <td width="50%" align="center">
-          <img src="assets/radar-dark.svg" width="400" alt="skill radar chart">
-        </td>
-        <td width="50%" align="center">
-          <img src="assets/radar-langs-dark.svg" width="400" alt="language radar chart">
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <hr>
-
-  <div class="center">
-    <h2>Numbers matter? ohhh yes.</h2>
-    <img src="assets/card-stats-dark.svg" width="480" alt="GitHub statistics">
-  </div>
-
-  <hr>
 
   <!-- FEATURED PROJECTS SECTION -->
   <div class="center">
     <h2>🚀 featured projects</h2>
-    <p style="color: #8b949e; font-size: 14px; margin-top: -4px;">Live &amp; animated fanned 3D deck · Click any card to explore repository</p>
-    
-    <!-- 3D ANIMATED FANNED DECK -->
-    <img src="assets/featured-deck-dark.svg" width="100%" alt="Featured Projects 3D Animated Deck">
+    <p style="color: #8b949e; font-size: 14px; margin-top: -4px;">Live interactive terminal HUD · Photo on left &amp; specification on right</p>
+  </div>
+
+  <!-- LIVE CYBER HUD TERMINAL -->
+  <div class="hud-terminal" id="projectHud">
+    <!-- TOP TITLEBAR -->
+    <div class="hud-titlebar">
+      <div class="hud-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="hud-cmd">projects.sh --visual-map --1bit</div>
+      <div class="hud-status">
+        <span class="pulse-dot"></span>
+        <span class="status-text">MONOCHROME HUD</span>
+      </div>
+    </div>
+
+    <!-- PROJECT SELECTOR TABS -->
+    <div class="hud-tabs-bar">
+      <div class="hud-tabs">
+        <button class="hud-tab active" data-index="0" onclick="switchProject(0)">
+          <span class="tab-idx">[ 01 // 03 ]</span> SIH InThack
+        </button>
+        <button class="hud-tab" data-index="1" onclick="switchProject(1)">
+          <span class="tab-idx">[ 02 // 03 ]</span> Microplastic Detection
+        </button>
+        <button class="hud-tab" data-index="2" onclick="switchProject(2)">
+          <span class="tab-idx">[ 03 // 03 ]</span> MicroGrid Simulation
+        </button>
+      </div>
+      <div class="hud-controls">
+        <button class="hud-ctrl-btn" onclick="prevProject()" title="Previous Project">◀ PREV</button>
+        <button class="hud-ctrl-btn" id="playPauseBtn" onclick="togglePlay()" title="Pause/Play Auto-cycle">⏸ PAUSE</button>
+        <button class="hud-ctrl-btn" onclick="nextProject()" title="Next Project">NEXT ▶</button>
+      </div>
+    </div>
+
+    <!-- AUTO ADVANCE PROGRESS BAR -->
+    <div class="hud-progress-track">
+      <div class="hud-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- MAIN TWO-COLUMN DISPLAY -->
+    <div class="hud-body" id="hudContent">
+      <!-- LEFT: VISUAL.MAP (PROJECT PHOTO) -->
+      <div class="hud-visual-pane">
+        <div class="visual-header">
+          <div class="vis-header-left">
+            <span class="vis-tag">VISUAL.MAP</span>
+            <span class="vis-aspect" id="visAspect">1376×768 / 1-BIT HUD</span>
+          </div>
+          <div class="vis-modes">
+            <button class="vis-mode-btn active" id="btnMode3D" onclick="setVisualMode('3d')">3D SPIRAL</button>
+            <button class="vis-mode-btn" id="btnModeImg" onclick="setVisualMode('photo')">PHOTO</button>
+          </div>
+        </div>
+        
+        <div class="visual-viewport" id="visViewport">
+          <!-- CORNER HUD BRACKETS -->
+          <span class="bracket tl"></span>
+          <span class="bracket tr"></span>
+          <span class="bracket bl"></span>
+          <span class="bracket br"></span>
+
+          <!-- SCANLINE BEAM -->
+          <div class="scanline-beam"></div>
+
+          <!-- 3D LIVE CHATTERED DOT SPIRAL CANVAS -->
+          <canvas id="spiralCanvas"></canvas>
+
+          <!-- PROJECT IMAGE (PHOTO MODE) -->
+          <div id="photoContainer" class="photo-container" style="display: none;">
+            <a id="projectImgLink" href="https://github.com/kaaviyavarshini/sih-inthack" target="_blank" rel="noreferrer">
+              <img id="projectImg" src="assets/project-sih-inthack.jpg" alt="Project Screenshot" class="project-photo">
+            </a>
+          </div>
+        </div>
+
+        <div class="visual-footer">
+          <span id="visPts" class="vis-code">PTS 04820 • FS/SERPENTINE</span>
+          <span class="vis-live"><span class="mini-dot"></span> LIVE FEED // 60 FPS</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: SYSTEM.INFO (SHORT DESCRIPTION & SPECS) -->
+      <div class="hud-info-pane">
+        <div class="info-header">
+          <span class="info-tag">SYSTEM.INFO</span>
+          <div class="info-header-right">
+            <span class="live-pill"><span class="pulse-dot green"></span> REPO ONLINE</span>
+            <span class="repo-handle">@kaaviyavarshini</span>
+          </div>
+        </div>
+
+        <div class="project-heading-block">
+          <h3 id="projectTitle" class="project-title">SIH InThack</h3>
+          <div id="projectDomain" class="project-domain">HACKATHON AI INTELLIGENCE PLATFORM</div>
+        </div>
+
+        <!-- DOTTED LEADER METADATA ROWS -->
+        <div class="hud-table" id="hudTable">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- SHORT DESCRIPTION -->
+        <div class="project-desc-box">
+          <p id="projectDesc" class="project-desc">
+            National platform built for Smart India Hackathon '25: automated AI judging, problem statement categorization, and real-time team tracking across FinTech, Healthcare, and IoT.
+          </p>
+        </div>
+
+        <!-- TECH BADGES -->
+        <div class="tech-stack-row" id="techStackRow">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- CTA BUTTON -->
+        <div class="hud-action-row">
+          <a id="projectRepoLink" href="https://github.com/kaaviyavarshini/sih-inthack" target="_blank" rel="noreferrer" class="btn-run-repo">
+            <span class="cmd-prompt">&gt;</span> RUN REPO <span class="arrow">↗</span>
+          </a>
+          <span class="hud-keybind">PRESS ← / → TO CYCLE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TERMINAL FOOTER BAR -->
+    <div class="hud-statusbar">
+      <div class="status-left">
+        <span class="status-indicator"></span>
+        <span id="footerStatus">3 REPOSITORIES ACTIVE • ALL SYSTEMS NOMINAL</span>
+      </div>
+      <div class="status-right">
+        <span>UTC+5:30 • CHENNAI NODE</span>
+      </div>
+    </div>
   </div>
 
   <hr>
@@ -226,5 +797,469 @@
     <sub><code> Built with precision &amp; passion · @kaaviyavarshini </code></sub>
   </div>
 
+  <!-- SCRIPT FOR LIVE HUD INTERACTIVITY -->
+  <script>
+    const PROJECTS = [
+      {
+        title: "SIH InThack",
+        domain: "HACKATHON AI INTELLIGENCE PLATFORM",
+        img: "assets/project-sih-inthack.jpg",
+        repo: "https://github.com/kaaviyavarshini/sih-inthack",
+        pts: "PTS 04820 • FS/SERPENTINE",
+        aspect: "1376×768 / 1-BIT HUD",
+        desc: "Full-stack national platform built for Smart India Hackathon '25. Streamlines problem statement categorization, team formation, live submission tracking, and multi-parameter AI-powered judging across FinTech, Healthcare, and IoT.",
+        meta: [
+          { key: "Platform", val: "Smart India Hackathon '25" },
+          { key: "Core Architecture", val: "FastAPI · React · PostgreSQL" },
+          { key: "Intelligence", val: "Gemini AI Judging Pipeline" },
+          { key: "Infrastructure", val: "Docker · AWS Cloud" },
+          { key: "Benchmark", val: "Qualified Prototype Round (30+ States)" }
+        ],
+        tags: ["FastAPI", "React", "Gemini AI", "PostgreSQL", "Docker", "AWS", "Python"]
+      },
+      {
+        title: "Microplastic Detection",
+        domain: "COMPUTER VISION & WATER SAFETY",
+        img: "assets/project-microplastics.jpg",
+        repo: "https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System",
+        pts: "PTS 05190 • FS/SERPENTINE",
+        aspect: "1376×768 / 1-BIT HUD",
+        desc: "Real-time computer vision & deep learning pipeline detecting and classifying microplastic particles (Plastic, Fiber, Polymer) in water samples with 97.4% CNN confidence. Features live microscope feed profiling and automated WQI alerts.",
+        meta: [
+          { key: "Domain", val: "CV & Deep Learning Forensics" },
+          { key: "Classification", val: "Plastic · Fiber · Polymer Particles" },
+          { key: "Accuracy", val: "97.4% Custom CNN Confidence" },
+          { key: "Analysis Feed", val: "OpenCV Microscope Stream + WQI" },
+          { key: "Interface", val: "Streamlit Dashboard + Automated Alerts" }
+        ],
+        tags: ["TensorFlow", "OpenCV", "Keras", "CNN", "NumPy", "Flask", "Streamlit"]
+      },
+      {
+        title: "MicroGrid Simulation",
+        domain: "HOSPITAL ENERGY ORCHESTRATION",
+        img: "assets/project-microgrid.jpg",
+        repo: "https://github.com/kaaviyavarshini/microgrid_simulation",
+        pts: "PTS 04640 • FS/SERPENTINE",
+        aspect: "1376×768 / 1-BIT HUD",
+        desc: "Deterministic zero-blackout energy engine for critical hospital infrastructure. Uses PuLP linear programming to dynamically orchestrate Solar PV, Battery Storage (BESS), and Utility Grid with a 100% reliability guarantee.",
+        meta: [
+          { key: "Domain", val: "Critical Infrastructure & Autonomous Control" },
+          { key: "Optimization Engine", val: "PuLP Linear Programming (LP)" },
+          { key: "Reliability", val: "Zero-Blackout // 100% Load Guarantee" },
+          { key: "Power Sources", val: "Solar PV · BESS · Generator · Grid" },
+          { key: "Simulation", val: "Topology Power Flow & Balance Engine" }
+        ],
+        tags: ["Python", "PuLP LP", "NumPy", "Pandas", "Matplotlib", "Streamlit"]
+      }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = true;
+    let cycleInterval = null;
+    let progressTimer = null;
+    const CYCLE_DURATION = 6500; // 6.5s per slide
+
+    let visualMode = "3d";
+    function setVisualMode(mode) {
+      visualMode = mode;
+      document.getElementById("btnMode3D").classList.toggle("active", mode === "3d");
+      document.getElementById("btnModeImg").classList.toggle("active", mode === "photo");
+      const canvas = document.getElementById("spiralCanvas");
+      const photoBox = document.getElementById("photoContainer");
+      if (mode === "3d") {
+        canvas.style.display = "block";
+        photoBox.style.display = "none";
+      } else {
+        canvas.style.display = "none";
+        photoBox.style.display = "block";
+      }
+    }
+
+    // ======================================================== //
+    // 3D CHATTERED DOT SPIRAL ENGINE (60 FPS HUD CANVAS)       //
+    // ======================================================== //
+    const canvas = document.getElementById("spiralCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const PARTICLE_COUNT = 1600;
+    const FOV = 360;
+
+    let particles = [];
+    let rotY = 0;
+    let rotX = 0.62; // base tilted view
+    let targetRotX = 0.62;
+    let targetRotYOffset = 0;
+    let rotYOffset = 0;
+    let isMouseOver = false;
+
+    // Click canvas to open repo
+    canvas.addEventListener("click", () => {
+      window.open(PROJECTS[currentIndex].repo, "_blank");
+    });
+
+    // Mouse parallax tracking
+    canvas.addEventListener("mousemove", (e) => {
+      isMouseOver = true;
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetRotYOffset = nx * 0.9;
+      targetRotX = 0.62 + ny * 0.75;
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      isMouseOver = false;
+      targetRotYOffset = 0;
+      targetRotX = 0.62;
+    });
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    // Generate 3D spiral geometries based on project
+    function getGeometryPoints(projIdx) {
+      const pts = [];
+      if (projIdx === 0) {
+        // [01] SIH InThack: Multi-Arm Logarithmic 3D Spiral Vortex
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const arm = i % 3;
+          const t = i / PARTICLE_COUNT;
+          const theta = t * Math.PI * 7.5 + (arm * (Math.PI * 2 / 3));
+          const r = 20 + Math.pow(t, 0.75) * 165;
+          const chatter = (Math.random() - 0.5) * 18;
+          const zChatter = (Math.random() - 0.5) * 26;
+          pts.push({
+            x: (r + chatter) * Math.cos(theta),
+            y: (Math.sin(t * Math.PI * 4) * 18) + zChatter,
+            z: (r + chatter) * Math.sin(theta),
+            baseSize: Math.random() < 0.16 ? 2.4 : 1.25,
+            isCore: t < 0.15
+          });
+        }
+      } else if (projIdx === 1) {
+        // [02] Microplastic Detection: 3D Tilted Elliptic Galaxy Spiral (Image 1 Card 2)
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const arm = i % 2;
+          const t = i / PARTICLE_COUNT;
+          const theta = t * Math.PI * 6.2 + (arm * Math.PI);
+          const r = 14 + Math.pow(t, 0.82) * 180;
+          const chatterX = (Math.random() - 0.5) * 24;
+          const chatterY = (Math.random() - 0.5) * 15;
+          const chatterZ = (Math.random() - 0.5) * 36;
+          const isCore = Math.random() < 0.22;
+          const coreR = isCore ? Math.random() * 38 : r;
+          const coreTheta = isCore ? Math.random() * Math.PI * 2 : theta;
+          pts.push({
+            x: (coreR + chatterX) * Math.cos(coreTheta) * 1.32,
+            y: isCore ? (Math.random() - 0.5) * 28 : chatterY,
+            z: (coreR + chatterZ) * Math.sin(coreTheta) * 0.78,
+            baseSize: isCore ? (Math.random() < 0.35 ? 2.6 : 1.6) : (Math.random() < 0.12 ? 2.2 : 1.2),
+            isCore: isCore
+          });
+        }
+      } else {
+        // [03] MicroGrid Simulation: 3D Energetic Torus & Swarm Lattice
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const u = Math.random() * Math.PI * 2;
+          const v = Math.random() * Math.PI * 2;
+          const R = 115 + (Math.random() - 0.5) * 22; // Major radius
+          const r = 45 + (Math.random() - 0.5) * 28;  // Minor radius
+          pts.push({
+            x: (R + r * Math.cos(v)) * Math.cos(u),
+            y: r * Math.sin(v) + (Math.random() - 0.5) * 18,
+            z: (R + r * Math.cos(v)) * Math.sin(u),
+            baseSize: Math.random() < 0.2 ? 2.4 : 1.25,
+            isCore: Math.random() < 0.12
+          });
+        }
+      }
+      return pts;
+    }
+
+    function initParticles(projIdx) {
+      const targets = getGeometryPoints(projIdx);
+      if (particles.length === 0) {
+        particles = targets.map(p => ({
+          x: p.x,
+          y: p.y,
+          z: p.z,
+          tx: p.x,
+          ty: p.y,
+          tz: p.z,
+          baseSize: p.baseSize,
+          isCore: p.isCore
+        }));
+      } else {
+        // Smooth morphing to new targets
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles[i].tx = targets[i].x;
+          particles[i].ty = targets[i].y;
+          particles[i].tz = targets[i].z;
+          particles[i].baseSize = targets[i].baseSize;
+          particles[i].isCore = targets[i].isCore;
+        }
+      }
+    }
+
+    // 3D Render Loop
+    function animateSpiral() {
+      requestAnimationFrame(animateSpiral);
+      if (visualMode !== "3d") return;
+
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (W === 0 || H === 0) return;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2;
+      const cy = H / 2;
+
+      // Smooth rotation velocity
+      rotY += 0.013;
+      rotX += (targetRotX - rotX) * 0.08;
+      rotYOffset += (targetRotYOffset - rotYOffset) * 0.08;
+
+      const currentRotY = rotY + rotYOffset;
+      const cosY = Math.cos(currentRotY);
+      const sinY = Math.sin(currentRotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      // Draw faint HUD background coordinate grid in 3D
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 140, 140 * Math.sin(rotX), 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, 80, 80 * Math.sin(rotX), 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // HUD crosshairs
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.beginPath();
+      ctx.moveTo(cx - 20, cy); ctx.lineTo(cx + 20, cy);
+      ctx.moveTo(cx, cy - 20); ctx.lineTo(cx, cy + 20);
+      ctx.stroke();
+      ctx.restore();
+
+      // Project and sort particles
+      const projected = [];
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = particles[i];
+
+        // Morph towards target coordinates
+        p.x += (p.tx - p.x) * 0.09;
+        p.y += (p.ty - p.y) * 0.09;
+        p.z += (p.tz - p.z) * 0.09;
+
+        // Micro-chatter jitter (1-bit CRT oscillation)
+        const jitterX = (Math.random() - 0.5) * 1.4;
+        const jitterY = (Math.random() - 0.5) * 1.4;
+        const jitterZ = (Math.random() - 0.5) * 1.4;
+
+        const px = p.x + jitterX;
+        const py = p.y + jitterY;
+        const pz = p.z + jitterZ;
+
+        // 3D Rotation (Y axis then X axis)
+        const x1 = px * cosY - pz * sinY;
+        const z1 = px * sinY + pz * cosY;
+        const y2 = py * cosX - z1 * sinX;
+        const z2 = py * sinX + z1 * cosX;
+
+        // Perspective projection
+        const scale = FOV / (FOV + z2);
+        const sx = cx + x1 * scale;
+        const sy = cy + y2 * scale;
+
+        projected.push({
+          sx,
+          sy,
+          z: z2,
+          scale,
+          size: p.baseSize,
+          isCore: p.isCore
+        });
+      }
+
+      // Sort back-to-front
+      projected.sort((a, b) => b.z - a.z);
+
+      // Render dots with 1-bit monochrome styling
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+
+        // Depth alpha and brightness
+        const depthNorm = Math.min(1, Math.max(0.18, (p.z + 180) / 360));
+        const dotSize = Math.max(0.7, p.size * p.scale);
+
+        if (depthNorm > 0.75) {
+          // Foreground: Crisp pure white
+          ctx.fillStyle = "#FFFFFF";
+        } else if (depthNorm > 0.45) {
+          // Midground: Bright silver
+          ctx.fillStyle = "rgba(229, 229, 229, 0.9)";
+        } else {
+          // Background: Subdued gray
+          ctx.fillStyle = "rgba(115, 115, 115, 0.55)";
+        }
+
+        // Draw crisp 1-bit square or circular dot
+        if (p.isCore && depthNorm > 0.6) {
+          ctx.fillRect(p.sx - dotSize / 2, p.sy - dotSize / 2, dotSize, dotSize);
+        } else {
+          ctx.fillRect(p.sx - dotSize / 2, p.sy - dotSize / 2, dotSize, dotSize);
+        }
+      }
+    }
+
+    function renderProject(idx) {
+      const p = PROJECTS[idx];
+      const content = document.getElementById("hudContent");
+      content.classList.remove("fade-in");
+      void content.offsetWidth; // trigger reflow
+      content.classList.add("fade-in");
+
+      // Update tabs
+      document.querySelectorAll(".hud-tab").forEach((tab, i) => {
+        tab.classList.toggle("active", i === idx);
+      });
+
+      // Update Left pane (Visual.Map)
+      document.getElementById("projectImg").src = p.img;
+      document.getElementById("projectImg").alt = p.title;
+      document.getElementById("projectImgLink").href = p.repo;
+      document.getElementById("visPts").textContent = p.pts;
+      document.getElementById("visAspect").textContent = p.aspect;
+
+      // Morph 3D Spiral to project geometry
+      initParticles(idx);
+
+      // Update Right pane (System.Info)
+      document.getElementById("projectTitle").textContent = p.title;
+      document.getElementById("projectDomain").textContent = p.domain;
+      document.getElementById("projectDesc").textContent = p.desc;
+      document.getElementById("projectRepoLink").href = p.repo;
+
+      // Update Dotted Leader rows
+      const table = document.getElementById("hudTable");
+      table.innerHTML = "";
+      p.meta.forEach(m => {
+        const row = document.createElement("div");
+        row.className = "hud-row";
+        row.innerHTML = `
+          <span class="hud-key">${m.key}</span>
+          <span class="hud-dots"></span>
+          <span class="hud-val">${m.val}</span>
+        `;
+        table.appendChild(row);
+      });
+
+      // Update Tech Stack badges
+      const techRow = document.getElementById("techStackRow");
+      techRow.innerHTML = "";
+      p.tags.forEach(t => {
+        const badge = document.createElement("span");
+        badge.className = "tech-badge";
+        badge.textContent = t;
+        techRow.appendChild(badge);
+      });
+
+      // Reset progress animation
+      restartProgressBar();
+    }
+
+    function switchProject(idx) {
+      currentIndex = idx;
+      renderProject(currentIndex);
+    }
+
+    function nextProject() {
+      currentIndex = (currentIndex + 1) % PROJECTS.length;
+      renderProject(currentIndex);
+    }
+
+    function prevProject() {
+      currentIndex = (currentIndex - 1 + PROJECTS.length) % PROJECTS.length;
+      renderProject(currentIndex);
+    }
+
+    function restartProgressBar() {
+      const bar = document.getElementById("progressBar");
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      if (!isPlaying) return;
+      setTimeout(() => {
+        bar.style.transition = `width ${CYCLE_DURATION}ms linear`;
+        bar.style.width = "100%";
+      }, 50);
+    }
+
+    function startCycle() {
+      stopCycle();
+      restartProgressBar();
+      cycleInterval = setInterval(() => {
+        if (isPlaying) {
+          nextProject();
+        }
+      }, CYCLE_DURATION);
+    }
+
+    function stopCycle() {
+      if (cycleInterval) clearInterval(cycleInterval);
+      const bar = document.getElementById("progressBar");
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById("playPauseBtn");
+      if (isPlaying) {
+        btn.innerHTML = "⏸ PAUSE";
+        startCycle();
+      } else {
+        btn.innerHTML = "▶ PLAY";
+        stopCycle();
+      }
+    }
+
+    // Pause on hover
+    const terminalEl = document.getElementById("projectHud");
+    terminalEl.addEventListener("mouseenter", () => {
+      if (isPlaying) {
+        const bar = document.getElementById("progressBar");
+        bar.style.animationPlayState = "paused";
+      }
+    });
+
+    terminalEl.addEventListener("mouseleave", () => {
+      if (isPlaying) {
+        const bar = document.getElementById("progressBar");
+        bar.style.animationPlayState = "running";
+      }
+    });
+
+    // Keyboard support (Left/Right arrow)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextProject();
+      if (e.key === "ArrowLeft") prevProject();
+    });
+
+    // Boot up
+    resizeCanvas();
+    renderProject(0);
+    startCycle();
+    animateSpiral();
+  </script>
 </body>
 </html>

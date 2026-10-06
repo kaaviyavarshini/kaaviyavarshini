@@ -1,0 +1,9 @@
+{
+  "name": "kaaviyavarshini",
+  "version": "1.0.0",
+  "description": "Kaaviya Varshini - GitHub Profile README & Preview",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "start": "python -m http.server 3000"
+  }
+}

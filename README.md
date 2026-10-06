@@ -51,7 +51,6 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
 
 <br>
 
-### Languages
 <p align="center">
   <a href="https://www.python.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Python.svg" width="42" height="42" alt="Python" title="Python" /></a>&nbsp;&nbsp;
   <a href="https://www.typescriptlang.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/TypeScript.svg" width="42" height="42" alt="TypeScript" title="TypeScript" /></a>&nbsp;&nbsp;
@@ -61,11 +60,7 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
   <a href="https://www.java.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Java.svg" width="42" height="42" alt="Java" title="Java" /></a>&nbsp;&nbsp;
   <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/HTML5.svg" width="42" height="42" alt="HTML5" title="HTML5" /></a>&nbsp;&nbsp;
   <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/CSS3.svg" width="42" height="42" alt="CSS3" title="CSS3" /></a>&nbsp;&nbsp;
-  <a href="https://www.gnu.org/software/bash" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Bash.svg" width="42" height="42" alt="Bash" title="Bash" /></a>
-</p>
-
-### Frontend & Ecosystem Tools
-<p align="center">
+  <a href="https://www.gnu.org/software/bash" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Bash.svg" width="42" height="42" alt="Bash" title="Bash" /></a>&nbsp;&nbsp;
   <a href="https://react.dev" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/React.svg" width="42" height="42" alt="React" title="React" /></a>&nbsp;&nbsp;
   <a href="https://nextjs.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Next.js.png" width="42" height="42" alt="Next.js" title="Next.js" /></a>&nbsp;&nbsp;
   <a href="https://astro.build" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Astro.svg" width="42" height="42" alt="Astro" title="Astro" /></a>&nbsp;&nbsp;
@@ -73,17 +68,6 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
   <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Bootstrap.svg" width="42" height="42" alt="Bootstrap" title="Bootstrap" /></a>&nbsp;&nbsp;
   <a href="https://redux.js.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Redux.svg" width="42" height="42" alt="Redux" title="Redux" /></a>&nbsp;&nbsp;
   <a href="https://vitejs.dev" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Vite.js.svg" width="42" height="42" alt="Vite" title="Vite" /></a>&nbsp;&nbsp;
-  <a href="https://www.figma.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Figma.svg" width="42" height="42" alt="Figma" title="Figma" /></a>&nbsp;&nbsp;
-  <a href="https://git-scm.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Git.svg" width="42" height="42" alt="Git" title="Git" /></a>&nbsp;&nbsp;
-  <a href="https://github.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/GitHub.png" width="42" height="42" alt="GitHub" title="GitHub" /></a>&nbsp;&nbsp;
-  <a href="https://code.visualstudio.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Visual-Studio-Code-%28VS-Code%29.svg" width="42" height="42" alt="VS Code" title="VS Code" /></a>&nbsp;&nbsp;
-  <a href="https://www.postman.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Postman.svg" width="42" height="42" alt="Postman" title="Postman" /></a>
-</p>
-
-
-
-### Backend, Cloud & Databases
-<p align="center">
   <a href="https://fastapi.tiangolo.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/FastAPI.svg" width="42" height="42" alt="FastAPI" title="FastAPI" /></a>&nbsp;&nbsp;
   <a href="https://flask.palletsprojects.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Flask.png" width="42" height="42" alt="Flask" title="Flask" /></a>&nbsp;&nbsp;
   <a href="https://streamlit.io" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Streamlit.svg" width="42" height="42" alt="Streamlit" title="Streamlit" /></a>&nbsp;&nbsp;
@@ -99,7 +83,12 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
   <a href="https://aws.amazon.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/AWS.svg" width="42" height="42" alt="AWS" title="AWS" /></a>&nbsp;&nbsp;
   <a href="https://github.com/features/actions" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/GitHub-Actions.svg" width="42" height="42" alt="GitHub Actions" title="GitHub Actions" /></a>&nbsp;&nbsp;
   <a href="https://nginx.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/NGINX.svg" width="42" height="42" alt="NGINX" title="NGINX" /></a>&nbsp;&nbsp;
-  <a href="https://www.kernel.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Linux.svg" width="42" height="42" alt="Linux" title="Linux" /></a>
+  <a href="https://www.kernel.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Linux.svg" width="42" height="42" alt="Linux" title="Linux" /></a>&nbsp;&nbsp;
+  <a href="https://git-scm.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Git.svg" width="42" height="42" alt="Git" title="Git" /></a>&nbsp;&nbsp;
+  <a href="https://github.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/GitHub.png" width="42" height="42" alt="GitHub" title="GitHub" /></a>&nbsp;&nbsp;
+  <a href="https://code.visualstudio.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Visual-Studio-Code-%28VS-Code%29.svg" width="42" height="42" alt="VS Code" title="VS Code" /></a>&nbsp;&nbsp;
+  <a href="https://www.postman.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Postman.svg" width="42" height="42" alt="Postman" title="Postman" /></a>&nbsp;&nbsp;
+  <a href="https://www.figma.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Figma.svg" width="42" height="42" alt="Figma" title="Figma" /></a>
 </p>
 
 
@@ -111,14 +100,81 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
 
 ## 🚀 featured projects
 
-<!-- 3D ANIMATED FANNED DECK (MOTION GRAPHICS DESIGN) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/featured-deck-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/featured-deck-light.svg">
-  <img src="assets/featured-deck-dark.svg" width="100%" alt="Featured Projects 3D Animated Deck">
-</picture>
-
 </div>
+
+<!-- ─────────────────────────── SIH InThack ─────────────────────────── -->
+<table>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <a href="https://github.com/kaaviyavarshini/sih-inthack">
+        <img src="assets/project-sih-inthack.jpg" width="100%" alt="SIH InThack" style="border-radius: 8px;">
+      </a>
+    </td>
+    <td width="52%" valign="top">
+      <h3>🏆 SIH InThack — Smart India Hackathon Platform</h3>
+      <p><code>HACKATHON AI INTELLIGENCE PLATFORM</code></p>
+      <p>National platform built for Smart India Hackathon '25: automated AI judging, problem statement categorization, and real-time team tracking across FinTech, Healthcare, and IoT.</p>
+      <p>
+        <img src="https://img.shields.io/badge/FastAPI-000000?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/React-000000?style=flat-square&logo=react&logoColor=white" alt="React" />
+        <img src="https://img.shields.io/badge/Gemini_AI-000000?style=flat-square&logo=google&logoColor=white" alt="Gemini AI" />
+        <img src="https://img.shields.io/badge/PostgreSQL-000000?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/Docker-000000?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+        <img src="https://img.shields.io/badge/AWS-000000?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS" />
+      </p>
+      <a href="https://github.com/kaaviyavarshini/sih-inthack"><b><code>&gt; RUN REPO ↗</code></b></a>
+    </td>
+  </tr>
+</table>
+
+<!-- ───────────────────── Microplastic Detection ─────────────────────── -->
+<table>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System">
+        <img src="assets/project-microplastics.jpg" width="100%" alt="Microplastic Detection" style="border-radius: 8px;">
+      </a>
+    </td>
+    <td width="52%" valign="top">
+      <h3>🔬 Microplastic Detection in Water Systems</h3>
+      <p><code>COMPUTER VISION & WATER SAFETY</code></p>
+      <p>Real-time computer vision & deep learning pipeline detecting and classifying microplastic particles (Plastic, Fiber, Polymer) in water samples with <b>97.4% CNN confidence</b>, microscope feed profiling, and automated WQI environmental alerts.</p>
+      <p>
+        <img src="https://img.shields.io/badge/TensorFlow-000000?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+        <img src="https://img.shields.io/badge/OpenCV-000000?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
+        <img src="https://img.shields.io/badge/Keras-000000?style=flat-square&logo=keras&logoColor=white" alt="Keras" />
+        <img src="https://img.shields.io/badge/NumPy-000000?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+        <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask" />
+        <img src="https://img.shields.io/badge/Streamlit-000000?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
+      </p>
+      <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><b><code>&gt; RUN REPO ↗</code></b></a>
+    </td>
+  </tr>
+</table>
+
+<!-- ───────────────────── MicroGrid Simulation ───────────────────────── -->
+<table>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <a href="https://github.com/kaaviyavarshini/microgrid_simulation">
+        <img src="assets/project-microgrid.jpg" width="100%" alt="MicroGrid Simulation" style="border-radius: 8px;">
+      </a>
+    </td>
+    <td width="52%" valign="top">
+      <h3>⚡ MicroGrid Simulation — Hospital Energy Orchestration</h3>
+      <p><code>HOSPITAL ENERGY ORCHESTRATION</code></p>
+      <p>Deterministic zero-blackout energy engine for critical hospital environments: dynamically orchestrating Solar PV, Battery Storage (BESS), and Utility Grid using <b>PuLP linear programming</b> optimization for guaranteed 100% reliability.</p>
+      <p>
+        <img src="https://img.shields.io/badge/PuLP_LP-000000?style=flat-square&logo=python&logoColor=white" alt="PuLP" />
+        <img src="https://img.shields.io/badge/NumPy-000000?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+        <img src="https://img.shields.io/badge/Pandas-000000?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
+        <img src="https://img.shields.io/badge/Matplotlib-000000?style=flat-square&logo=python&logoColor=white" alt="Matplotlib" />
+        <img src="https://img.shields.io/badge/Streamlit-000000?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
+      </p>
+      <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><b><code>&gt; RUN REPO ↗</code></b></a>
+    </td>
+  </tr>
+</table>
 
 ---
 
