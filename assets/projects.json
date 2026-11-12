@@ -2,16 +2,40 @@
   "_comment": "Featured repos, in README order.",
   "projects": [
     {
-      "repo": "sih-inthack",
-      "description": "Full-stack national hackathon management platform with AI-powered judging, team tracking, and problem statement categorization built for Smart India Hackathon '25."
+      "repo": "OC-Detect",
+      "name": "OralGuard (OC-Detect)",
+      "description": "AI clinical triage and oncology risk stratification with EfficientNet-B4 morphological feature extraction, Monte Carlo Dropout uncertainty (T=30), and Next.js dashboard.",
+      "image": "assets/project-oc-detect.png"
+    },
+    {
+      "repo": "MindBridge",
+      "name": "MindBridge",
+      "description": "Production-ready mental wellness & recovery platform featuring E2E encrypted peer chat, D3 interactive habit visualizations, audio breathing guides, and Clerk auth.",
+      "image": "assets/project-mindbridge.png"
+    },
+    {
+      "repo": "PranRakshak",
+      "name": "PranRakshak",
+      "description": "Smart IoT worker safety helmet with multi-gas and dust sensing (CH4, CO, PM2.5/PM10), worker localization, vitals monitoring, and offline mesh gateway sync.",
+      "image": "assets/project-pranrakshak.png"
     },
     {
       "repo": "Microplastics-Detection-in-Water-System",
-      "description": "Computer vision and deep learning pipeline for real-time microplastics detection and water quality monitoring with 97.4% confidence using a custom CNN."
+      "name": "Microplastics Detection in Water",
+      "description": "Real-time computer vision & deep learning pipeline detecting microplastic particles with 97.4% CNN confidence, microscope feed profiling, and WQI alerts.",
+      "image": "assets/project-microplastics-real.png"
     },
     {
       "repo": "microgrid_simulation",
-      "description": "Autonomous energy orchestration engine eliminating power gaps in hospital microgrids using PuLP linear programming optimization for zero-blackout guarantee."
+      "name": "MicroGrid Hospital Simulation",
+      "description": "Autonomous hospital microgrid energy orchestration eliminating power gaps using PuLP linear programming optimization and conservative SOC safety invariants.",
+      "image": "assets/project-microgrid-real.png"
+    },
+    {
+      "repo": "GigShield",
+      "name": "GigShield",
+      "description": "Parametric income insurance engine for food delivery workers eliminating weather-related income shocks with automated zero-touch UPI claim disbursements.",
+      "image": "assets/project-gigshield.png"
     }
   ]
 }

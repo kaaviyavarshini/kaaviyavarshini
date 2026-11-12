@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GigShield Parametric Insurance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #070B14;
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 24px;
+      width: 1400px;
+      height: 900px;
+      overflow: hidden;
+    }
+    .hud-window {
+      background: #0A101F;
+      border: 1px solid #25344C;
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(2, 5, 11, 0.8), 0 0 30px rgba(34, 211, 238, 0.04);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .titlebar {
+      background: #0D1628;
+      border-bottom: 1px solid #25344C;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .title-text { color: #8291A8; font-size: 13px; letter-spacing: 0.8px; font-weight: 600; }
+    .status-badge {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid #22D3EE;
+      color: #22D3EE;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 8px #22D3EE; display: inline-block; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 320px;
+      gap: 16px;
+      padding: 16px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .pane {
+      background: #101B30;
+      border: 1px solid #25344C;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pane-header {
+      font-size: 11px;
+      color: #22D3EE;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      border-bottom: 1px solid #25344C;
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* KPI CARDS */
+    .metric-card {
+      background: #0D1628;
+      border: 1px solid #25344C;
+      border-left: 3px solid #22D3EE;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .metric-card.success { border-left-color: #28C840; }
+    .metric-card.amber { border-left-color: #FEBC2E; }
+    .metric-card.coral { border-left-color: #FF5F57; }
+    .metric-label { font-size: 10px; color: #8291A8; letter-spacing: 0.8px; text-transform: uppercase; }
+    .metric-val { font-size: 20px; font-weight: 700; color: #FFFFFF; margin: 4px 0 2px; }
+    .metric-sub { font-size: 10px; color: #22D3EE; }
+
+    /* DISRUPTION RADAR MAP */
+    .center-col { display: flex; flex-direction: column; gap: 14px; }
+    .map-box {
+      background: #080D1A;
+      border: 1px solid #25344C;
+      border-radius: 6px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    canvas#mapCanvas { width: 100%; height: 270px; display: block; border-radius: 4px; }
+
+    .feed-box {
+      background: #080D1A;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feed-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      padding: 5px 8px;
+      background: #0D1628;
+      border: 1px solid #25344C;
+      border-radius: 4px;
+    }
+
+    /* TABLE */
+    .payout-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .payout-table th {
+      color: #8291A8;
+      border-bottom: 1px solid #25344C;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    .payout-table td {
+      border-bottom: 1px solid #1A263A;
+      padding: 7px 8px;
+      color: #E2E8F0;
+    }
+
+    .badge-paid {
+      background: rgba(40, 200, 64, 0.15);
+      border: 1px solid #28C840;
+      color: #28C840;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .badge-alert {
+      background: rgba(255, 95, 87, 0.15);
+      border: 1px solid #FF5F57;
+      color: #FF5F57;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .hud-footer {
+      background: #0D1628;
+      border-top: 1px solid #25344C;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #8291A8;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="title-text">gigshield.sh --parametric-insurance --guidewire-devtrails</div>
+      <div class="status-badge">
+        <span class="pulse"></span>
+        <span>CHENNAI ZONE // PARAMETRIC TRIGGERS ACTIVE</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT PANE: WORKER TELEMETRY & TRIGGERS -->
+      <div class="pane">
+        <div class="pane-header">
+          <span>PARAMETRIC ENGINE</span>
+          <span style="color:#28C840;">ONLINE</span>
+        </div>
+
+        <div class="metric-card success">
+          <div class="metric-label">Total Claims Auto-Disbursed</div>
+          <div class="metric-val" style="color:#28C840;">₹4,82,500</div>
+          <div class="metric-sub">Zero Claim Forms • 100% Automated</div>
+        </div>
+
+        <div class="metric-card coral">
+          <div class="metric-label">Active Disruption Trigger</div>
+          <div class="metric-val" style="color:#FF5F57; font-size:18px;">HEAVY MONSOON</div>
+          <div class="metric-sub">Rainfall: 64 mm/hr (&gt; 45mm Threshold)</div>
+        </div>
+
+        <div class="metric-card amber">
+          <div class="metric-label">Active Delivery Partners</div>
+          <div class="metric-val" style="color:#FEBC2E;">1,420 Active</div>
+          <div class="metric-sub">Zomato &amp; Swiggy Fleet Coverage</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Weekly Micro-Premium</div>
+          <div class="metric-val" style="color:#22D3EE;">₹24 / week</div>
+          <div class="metric-sub">Automated Daily Earnings Shield</div>
+        </div>
+      </div>
+
+      <!-- CENTER PANE: DISRUPTION RADAR & PAYOUT LOG -->
+      <div class="center-col">
+        <div class="pane map-box" style="flex:1;">
+          <div class="pane-header">
+            <span>LIVE CHENNAI WEATHER DISRUPTION RADAR (GPS ZONING)</span>
+            <span style="color:#22D3EE;">AWS WEATHER API + SATELLITE</span>
+          </div>
+          <canvas id="mapCanvas"></canvas>
+        </div>
+
+        <div class="feed-box">
+          <div style="font-size:10px; color:#8291A8; letter-spacing:1px; margin-bottom:4px;">REAL-TIME PARAMETRIC SMART CONTRACT TRIGGERS</div>
+          <div class="feed-row">
+            <span style="color:#E2E8F0;">[13:42:10] Zone Velachery: Precipitation 68mm/hr met threshold</span>
+            <span style="color:#28C840; font-weight:700;">PAYOUT TRIGGERED</span>
+          </div>
+          <div class="feed-row">
+            <span style="color:#E2E8F0;">[13:41:04] Zone T.Nagar: Urban waterlogging detected via sensor grid</span>
+            <span style="color:#28C840; font-weight:700;">CLAIM BATCHED</span>
+          </div>
+          <div class="feed-row">
+            <span style="color:#E2E8F0;">[13:38:52] Zone Guindy: Ambient AQI 342 (Severe) triggered heat relief</span>
+            <span style="color:#FEBC2E; font-weight:700;">AQI SHIELD ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANE: LIVE PAYOUTS -->
+      <div class="pane">
+        <div class="pane-header">
+          <span>RECENT DISBURSEMENTS</span>
+          <span style="color:#22D3EE;">UPI INSTANT</span>
+        </div>
+
+        <table class="payout-table">
+          <thead>
+            <tr>
+              <th>RIDER</th>
+              <th>ZONE</th>
+              <th>PAYOUT</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rider #8921</td>
+              <td>Velachery</td>
+              <td>₹850.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+            <tr>
+              <td>Rider #4120</td>
+              <td>T. Nagar</td>
+              <td>₹720.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+            <tr>
+              <td>Rider #6632</td>
+              <td>Guindy</td>
+              <td>₹850.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+            <tr>
+              <td>Rider #1094</td>
+              <td>Adyar</td>
+              <td>₹650.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+            <tr>
+              <td>Rider #3315</td>
+              <td>Tambaram</td>
+              <td>₹900.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+            <tr>
+              <td>Rider #7429</td>
+              <td>Perambur</td>
+              <td>₹750.00</td>
+              <td><span class="badge-paid">PAID</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background:#0D1628; border:1px solid #25344C; border-radius:6px; padding:10px; margin-top:auto;">
+          <div style="font-size:10px; color:#8291A8; margin-bottom:4px;">GUIDEWIRE DEVTRAILS 2026 BENCHMARK</div>
+          <div style="font-size:11px; color:#22D3EE; line-height:1.4;">
+            ✓ Parametric Loss Calculation: &lt; 2.4s<br>
+            ✓ Anti-Fraud GPS Geofencing: Active<br>
+            ✓ Direct Delivery Partner Income Protection
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-footer">
+      <div>GUIDEWIRE DEVTRAILS '26 • PARAMETRIC INCOME INSURANCE FOR GIG WORKERS</div>
+      <div>UTC+5:30 • CHENNAI FLEET ACTIVE</div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('mapCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.parentElement.clientWidth - 24;
+    const H = 270;
+    canvas.width = W;
+    canvas.height = H;
+
+    // Draw dark navy cyber radar map
+    ctx.fillStyle = '#060A14';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = '#162238';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < W; x += 45) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 30; y < H; y += 45) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Concentric radar circles
+    const cx = W / 2;
+    const cy = H / 2;
+    ctx.strokeStyle = '#1E3250';
+    for (let r = 40; r <= 130; r += 30) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Crosshairs
+    ctx.strokeStyle = 'rgba(34, 211, 238, 0.4)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 20, cy); ctx.lineTo(cx + 20, cy);
+    ctx.moveTo(cx, cy - 20); ctx.lineTo(cx, cy + 20);
+    ctx.stroke();
+
+    // Weather disruption zones (Heat blobs)
+    function drawZone(x, y, r, color, name, rain) {
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.fillText(name, x - 25, y - 5);
+      ctx.fillStyle = '#22D3EE';
+      ctx.font = '10px JetBrains Mono';
+      ctx.fillText(rain, x - 25, y + 10);
+    }
+
+    drawZone(cx - 120, cy - 30, 85, 'rgba(255, 95, 87, 0.35)', 'Velachery', '68mm/hr (CRITICAL)');
+    drawZone(cx + 80, cy - 40, 75, 'rgba(254, 188, 46, 0.3)', 'T. Nagar', '52mm/hr (WARNING)');
+    drawZone(cx - 20, cy + 50, 65, 'rgba(34, 211, 238, 0.25)', 'Guindy', '42mm/hr (ELEVATED)');
+    drawZone(cx + 140, cy + 50, 50, 'rgba(40, 200, 64, 0.2)', 'Adyar', '22mm/hr (NORMAL)');
+  </script>
+</body>
+</html>
+
