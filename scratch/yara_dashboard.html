@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yara Transit Intelligence</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070B14;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "JetBrains Mono", monospace;
+      color: #E2E8F0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 900px;
+    }
+    .hud-window {
+      width: 1350px;
+      height: 850px;
+      background: #0A101F;
+      border: 1px solid #25344C;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(34, 211, 238, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .titlebar {
+      background: #0D1628;
+      border-bottom: 1px solid #25344C;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .title-text { color: #8291A8; font-size: 13px; letter-spacing: 0.8px; font-weight: 600; }
+    .status-badge {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid #22D3EE;
+      color: #22D3EE;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 8px #22D3EE; display: inline-block; }
+    .content {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr 340px;
+      gap: 20px;
+      flex: 1;
+    }
+    .panel {
+      background: #0D1628;
+      border: 1px solid #25344C;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-hdr {
+      font-size: 12px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1E2D44;
+    }
+    .stat-card {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      padding: 14px;
+      border-radius: 6px;
+    }
+    .stat-lbl { font-size: 11px; color: #8291A8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: #38BDF8; margin-top: 2px; }
+    .bus-item {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      border-left: 3px solid #22D3EE;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .bus-top { display: flex; justify-content: space-between; font-weight: 700; }
+    .bus-route { color: #FFFFFF; }
+    .bus-eta { color: #22D3EE; }
+    .bus-meta { color: #8291A8; font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; }
+    .badge-occ { padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+    .occ-low { background: rgba(40, 200, 64, 0.2); color: #28C840; }
+    .occ-med { background: rgba(254, 188, 46, 0.2); color: #FEBC2E; }
+    .occ-high { background: rgba(255, 95, 87, 0.2); color: #FF5F57; }
+    .map-container {
+      background: #070D1A;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(37, 52, 76, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(37, 52, 76, 0.25) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(13, 22, 40, 0.9);
+      border: 1px solid #25344C;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #8291A8;
+    }
+    .map-route-line {
+      position: absolute;
+      stroke: #38BDF8;
+      stroke-width: 3;
+      stroke-dasharray: 6 3;
+      fill: none;
+    }
+    .bus-node {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #22D3EE;
+      box-shadow: 0 0 12px #22D3EE;
+      transform: translate(-50%, -50%);
+    }
+    .bus-tooltip {
+      position: absolute;
+      transform: translate(-50%, -130%);
+      background: #101B30;
+      border: 1px solid #22D3EE;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .terminal {
+      background: #050811;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      flex: 1;
+      padding: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #A5B4FC;
+      line-height: 1.6;
+      overflow: hidden;
+    }
+    .term-line { margin-bottom: 4px; }
+    .term-time { color: #8291A8; }
+    .term-ok { color: #28C840; }
+    .term-info { color: #22D3EE; }
+    .term-warn { color: #FEBC2E; }
+  </style>
+</head>
+<body>
+  <div class="hud-window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="title-text">YARA // TRANSIT INTELLIGENCE ENGINE &middot; CHENNAI FLEET TELEMETRY</div>
+      <div class="status-badge">
+        <span class="pulse"></span>
+        <span>1 HZ SSE STREAM ACTIVE</span>
+      </div>
+    </div>
+    <div class="content">
+      <!-- Col 1: Telemetry Metrics -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>PIPELINE TELEMETRY</span>
+          <span>SSE / MQTT</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Event-to-Dashboard Latency</div>
+          <div class="stat-val">&lt; 1.84 s</div>
+          <div class="stat-sub">&check; Target SLA &lt; 2.0 s met</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Telemetry Ingest Frequency</div>
+          <div class="stat-val">1.00 Hz</div>
+          <div class="stat-sub">Kalman Filter 4-State Drift: &plusmn;1.2m</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Active Transit Fleet</div>
+          <div class="stat-val">42 Units</div>
+          <div class="stat-sub">OMR &middot; Velachery &middot; Central Corridor</div>
+        </div>
+        <div class="panel-hdr" style="margin-top: 10px;">
+          <span>LIVE VEHICLE QUEUE</span>
+          <span>ETA / OCC</span>
+        </div>
+        <div style="flex: 1; overflow: hidden;">
+          <div class="bus-item">
+            <div class="bus-top"><span class="bus-route">Bus 19B &middot; OMR Express</span><span class="bus-eta">3 min (On Time)</span></div>
+            <div class="bus-meta"><span>Velachery &rarr; Tidel Park</span><span class="badge-occ occ-low">34% Occupancy</span></div>
+          </div>
+          <div class="bus-item">
+            <div class="bus-top"><span class="bus-route">Bus 570 &middot; Guindy Loop</span><span class="bus-eta">+4 min Delay</span></div>
+            <div class="bus-meta"><span>Guindy &rarr; Kelambakkam</span><span class="badge-occ occ-high">88% Occupancy</span></div>
+          </div>
+          <div class="bus-item">
+            <div class="bus-top"><span class="bus-route">Bus 21G &middot; Broadway Line</span><span class="bus-eta">1 min</span></div>
+            <div class="bus-meta"><span>Central &rarr; Tambaram</span><span class="badge-occ occ-med">62% Occupancy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Real-time Map Radar -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>CORRIDOR MAPPING // LEAFLET &amp; KALMAN TRACKER</span>
+          <span>EPSG:3857</span>
+        </div>
+        <div class="map-container">
+          <div class="map-grid"></div>
+          <div class="map-hud">
+            <b>CORRIDOR:</b> CHENNAI OMR ARTERIAL [12.9864&deg; N, 80.2425&deg; E]<br>
+            <b>FILTER:</b> EXTENDED KALMAN VELOCITY VECTOR [ACTIVE]
+          </div>
+          <svg style="position: absolute; inset: 0; width: 100%; height: 100%;">
+            <path d="M 80 480 Q 220 380 340 320 T 520 180 T 640 100" class="map-route-line" />
+            <circle cx="80" cy="480" r="4" fill="#8291A8" />
+            <circle cx="220" cy="380" r="4" fill="#8291A8" />
+            <circle cx="340" cy="320" r="4" fill="#8291A8" />
+            <circle cx="520" cy="180" r="4" fill="#8291A8" />
+          </svg>
+          <div class="bus-node" style="left: 340px; top: 320px;">
+            <div class="bus-tooltip">BUS 19B [32 km/h]</div>
+          </div>
+          <div class="bus-node" style="left: 520px; top: 180px; background: #FEBC2E; box-shadow: 0 0 12px #FEBC2E;">
+            <div class="bus-tooltip">BUS 570 [18 km/h]</div>
+          </div>
+          <div class="bus-node" style="left: 180px; top: 410px; background: #38BDF8; box-shadow: 0 0 12px #38BDF8;">
+            <div class="bus-tooltip">BUS 21G [41 km/h]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Low-Bandwidth Broker & Telemetry Logs -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>MQTT / SSE STREAM</span>
+          <span>QoS 1 &middot; COMPRESSED</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Packet Compression Rate</div>
+          <div class="stat-val">74.2%</div>
+          <div class="stat-sub">Protobuf / Cellular Low-Bandwidth</div>
+        </div>
+        <div class="panel-hdr" style="margin-top: 10px;">
+          <span>RAW TELEMETRY INGEST</span>
+          <span>PORT 1883</span>
+        </div>
+        <div class="terminal">
+          <div class="term-line"><span class="term-time">[17:04:01]</span> <span class="term-info">MQTT_INGEST</span> packet #82109 rcved (68B)</div>
+          <div class="term-line"><span class="term-time">[17:04:01]</span> <span class="term-ok">KALMAN</span> pos updated [12.9712, 80.2431]</div>
+          <div class="term-line"><span class="term-time">[17:04:02]</span> <span class="term-info">ETA_ENGINE</span> recalculating stop 14 (+12s)</div>
+          <div class="term-line"><span class="term-time">[17:04:02]</span> <span class="term-ok">SSE_BROADCAST</span> 128 clients pushed (1.1s lag)</div>
+          <div class="term-line"><span class="term-time">[17:04:03]</span> <span class="term-warn">CONGESTION</span> Sholinganallur junction speed &lt; 15kph</div>
+          <div class="term-line"><span class="term-time">[17:04:04]</span> <span class="term-ok">HEARTBEAT</span> all 42 GPS trackers active</div>
+          <div class="term-line"><span class="term-time">[17:04:05]</span> <span class="term-info">OCCUPANCY</span> Bus 570 IR sensor: 88% full</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

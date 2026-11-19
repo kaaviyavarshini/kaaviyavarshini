@@ -98,150 +98,145 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
 ---
 <div align="center">
 
-## 🚀 featured projects
+## 🚀 Featured Projects
+*Architected for real-world impact: Autonomous multi-agent systems, mission-critical infrastructure, and real-time intelligence engines.*
 
 </div>
 
-<!-- ─────────────────────────── OralGuard (OC-Detect) ─────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- ROW 1: TRANSIT INTELLIGENCE & MULTI-AGENT CREATOR MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
 <table>
   <tr>
-    <td width="48%" align="center" valign="middle">
-      <a href="https://github.com/kaaviyavarshini">
-        <img src="assets/project-oc-detect.png" width="100%" alt="OralGuard OC-Detect" style="border-radius: 8px;">
+    <!-- Project 1: Yara – Transit Intelligence -->
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaaviyavarshini/Yara">
+        <img src="assets/project-yara.png" width="100%" alt="Yara Transit Intelligence Platform" style="border-radius: 8px; border: 1px solid #25344C;" />
       </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>🦷 OralGuard (OC-Detect) — AI Clinical Triage & Risk Stratification</h3>
-      <p><code>AI CLINICAL TRIAGE & ONCOLOGY RISK</code></p>
-      <p>Advanced clinical triage system for early detection & risk stratification of oral cancer in the Indian sub-continent. Combines <b>EfficientNet-B4 morphological extraction</b> with <b>Monte Carlo Dropout uncertainty quantification (T=30)</b> and 29 handcrafted clinical features on a live Next.js dashboard.</p>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/Yara">🚌 Yara – Transit Intelligence</a></b>
+      <p><b>Real-time public transit tracking with sub-2s event latency and Kalman-filtered positioning.</b></p>
+      <p>Processes 1 Hz bus telemetry to deliver passenger-facing route visibility, occupancy bands, delay detection, and low-bandwidth communications.</p>
       <p>
-        <img src="https://img.shields.io/badge/EfficientNet--B4-000000?style=flat-square&logo=pytorch&logoColor=white" alt="EfficientNet-B4" />
-        <img src="https://img.shields.io/badge/MC_Dropout-000000?style=flat-square&logo=python&logoColor=white" alt="MC Dropout" />
-        <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" />
-        <img src="https://img.shields.io/badge/Turbopack-000000?style=flat-square&logo=vercel&logoColor=white" alt="Turbopack" />
-        <img src="https://img.shields.io/badge/Framer_Motion-000000?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
+        <a href="https://github.com/kaaviyavarshini/Yara"><img src="https://img.shields.io/badge/FastAPI-25344C?style=flat-square&logo=fastapi&logoColor=22D3EE" alt="FastAPI" /></a>
+        <a href="https://github.com/kaaviyavarshini/Yara"><img src="https://img.shields.io/badge/MQTT_Broker-25344C?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" /></a>
+        <a href="https://github.com/kaaviyavarshini/Yara"><img src="https://img.shields.io/badge/React_Leaflet-25344C?style=flat-square&logo=leaflet&logoColor=22D3EE" alt="Leaflet" /></a>
+        <a href="https://github.com/kaaviyavarshini/Yara"><img src="https://img.shields.io/badge/Docker-25344C?style=flat-square&logo=docker&logoColor=white" alt="Docker" /></a>
       </p>
-      <a href="https://github.com/kaaviyavarshini"><b><code>&gt; RUN REPO ↗</code></b></a>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Yara"><b><code>💻 Repo ↗</code></b></a>
+      </p>
+    </td>
+    <!-- Project 2: Nexus Solo -->
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaaviyavarshini/Nexus-Solo">
+        <img src="assets/project-nexus-solo.png" width="100%" alt="Nexus Solo Multi-Agent System" style="border-radius: 8px; border: 1px solid #25344C;" />
+      </a>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/Nexus-Solo">🤖 Nexus Solo</a></b>
+      <p><b>Multi-agent creator management engine modeling Creator DNA across 10 Indian languages.</b></p>
+      <p>Coordinates 5 specialized LangGraph agents for automated content drafting, trend monitoring, brand deal evaluation, and crisis detection.</p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Nexus-Solo"><img src="https://img.shields.io/badge/LangGraph-25344C?style=flat-square&logo=langchain&logoColor=22D3EE" alt="LangGraph" /></a>
+        <a href="https://github.com/kaaviyavarshini/Nexus-Solo"><img src="https://img.shields.io/badge/PostgreSQL-25344C?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
+        <a href="https://github.com/kaaviyavarshini/Nexus-Solo"><img src="https://img.shields.io/badge/Redis_Cache-25344C?style=flat-square&logo=redis&logoColor=22D3EE" alt="Redis" /></a>
+        <a href="https://github.com/kaaviyavarshini/Nexus-Solo"><img src="https://img.shields.io/badge/FastAPI-25344C?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+      </p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Nexus-Solo"><b><code>💻 Repo ↗</code></b></a>
+      </p>
     </td>
   </tr>
 </table>
 
-<!-- ─────────────────────────── MindBridge ─────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- ROW 2: HOSPITAL ENERGY ALLOCATION & MULTI-CLOUD COST OPTIMIZATION -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
 <table>
   <tr>
-    <td width="48%" align="center" valign="middle">
-      <a href="https://github.com/kaaviyavarshini/MindBridge">
-        <img src="assets/project-mindbridge.png" width="100%" alt="MindBridge" style="border-radius: 8px;">
-      </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>🌉 MindBridge — Privacy-First Mental Wellness Platform</h3>
-      <p><code>NEXT.JS 15 · E2E ENCRYPTION · CONVEX CLOUD</code></p>
-      <p>Production-ready mental wellness & recovery platform for students and individuals. Features <b>end-to-end encrypted peer chat</b>, D3 interactive habit streak visualizations, real-time audio breathing guides, automated check-ins, and dark-mode mood themes.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" />
-        <img src="https://img.shields.io/badge/TypeScript-000000?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-        <img src="https://img.shields.io/badge/Convex-000000?style=flat-square&logo=fastapi&logoColor=white" alt="Convex" />
-        <img src="https://img.shields.io/badge/Clerk_Auth-000000?style=flat-square&logo=auth0&logoColor=white" alt="Clerk" />
-        <img src="https://img.shields.io/badge/D3.js-000000?style=flat-square&logo=d3.js&logoColor=white" alt="D3.js" />
-      </p>
-      <a href="https://github.com/kaaviyavarshini/MindBridge"><b><code>&gt; RUN REPO ↗</code></b></a>
-    </td>
-  </tr>
-</table>
-
-<!-- ─────────────────────────── PranRakshak ─────────────────────────── -->
-<table>
-  <tr>
-    <td width="48%" align="center" valign="middle">
-      <a href="https://github.com/kaaviyavarshini/PranRakshak">
-        <img src="assets/project-pranrakshak.png" width="100%" alt="PranRakshak" style="border-radius: 8px;">
-      </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>🛡️ PranRakshak — Smart IoT Worker Safety Helmet</h3>
-      <p><code>SMART IOT & WORKER SAFETY INFRASTRUCTURE</code></p>
-      <p>Industrial worker health, safety, and hazardous environmental tracking platform. Features a smart IoT safety helmet with <b>multi-gas and dust sensing (CH4, CO, PM2.5/PM10)</b>, worker vitals monitoring, indoor localization, and offline mesh gateway communications.</p>
-      <p>
-        <img src="https://img.shields.io/badge/IoT_Embedded-000000?style=flat-square&logo=cplusplus&logoColor=white" alt="Embedded C++" />
-        <img src="https://img.shields.io/badge/LoRa_Mesh-000000?style=flat-square&logo=wifi&logoColor=white" alt="LoRa" />
-        <img src="https://img.shields.io/badge/Gas_Sensors-000000?style=flat-square&logo=arduino&logoColor=white" alt="Sensors" />
-        <img src="https://img.shields.io/badge/Hardware_CAD-000000?style=flat-square&logo=autodesk&logoColor=white" alt="Hardware CAD" />
-        <img src="https://img.shields.io/badge/Python-000000?style=flat-square&logo=python&logoColor=white" alt="Python" />
-      </p>
-      <a href="https://github.com/kaaviyavarshini/PranRakshak"><b><code>&gt; RUN REPO ↗</code></b></a>
-    </td>
-  </tr>
-</table>
-
-<!-- ───────────────────── Microplastics Detection ─────────────────────── -->
-<table>
-  <tr>
-    <td width="48%" align="center" valign="middle">
-      <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System">
-        <img src="assets/project-microplastics-real.png" width="100%" alt="Microplastics Detection" style="border-radius: 8px;">
-      </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>🔬 Microplastics Detection in Water Systems</h3>
-      <p><code>COMPUTER VISION & WATER SAFETY</code></p>
-      <p>Real-time computer vision & deep learning pipeline detecting and classifying microplastic particles (Plastic, Fiber, Polymer) in water samples with <b>97.4% CNN confidence</b>, microscope feed profiling, Next.js interface, and automated WQI environmental alerts.</p>
-      <p>
-        <img src="https://img.shields.io/badge/TensorFlow-000000?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
-        <img src="https://img.shields.io/badge/OpenCV-000000?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
-        <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" />
-        <img src="https://img.shields.io/badge/CNN_97.4%25-000000?style=flat-square&logo=keras&logoColor=white" alt="CNN" />
-        <img src="https://img.shields.io/badge/Python-000000?style=flat-square&logo=python&logoColor=white" alt="Python" />
-      </p>
-      <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><b><code>&gt; RUN REPO ↗</code></b></a>
-    </td>
-  </tr>
-</table>
-
-<!-- ───────────────────── MicroGrid Simulation ───────────────────────── -->
-<table>
-  <tr>
-    <td width="48%" align="center" valign="middle">
+    <!-- Project 3: MicroGrid Simulator -->
+    <td width="50%" valign="top">
       <a href="https://github.com/kaaviyavarshini/microgrid_simulation">
-        <img src="assets/project-microgrid-real.png" width="100%" alt="MicroGrid Simulation" style="border-radius: 8px;">
+        <img src="assets/project-microgrid-real.png" width="100%" alt="MicroGrid Hospital Energy Simulation" style="border-radius: 8px; border: 1px solid #25344C;" />
       </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>⚡ MicroGrid Simulation — Hospital Energy Orchestration</h3>
-      <p><code>HOSPITAL ENERGY ORCHESTRATION</code></p>
-      <p>Deterministic zero-blackout energy engine for critical hospital environments: dynamically orchestrating Solar PV, Battery Storage (BESS), and Utility Grid using <b>PuLP linear programming</b> optimization and conservative SOC safety invariants for guaranteed 100% reliability.</p>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/microgrid_simulation">⚡ MicroGrid Simulator</a></b>
+      <p><b>Resilient microgrid simulation eliminating hospital power loss during grid outages.</b></p>
+      <p>Simulates a 130 kW solar system, 300 kWh battery, and 100 kW generator with deterministic PuLP linear optimization to prioritize critical hospital loads.</p>
       <p>
-        <img src="https://img.shields.io/badge/PuLP_LP-000000?style=flat-square&logo=python&logoColor=white" alt="PuLP" />
-        <img src="https://img.shields.io/badge/NumPy-000000?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-        <img src="https://img.shields.io/badge/Pandas-000000?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-        <img src="https://img.shields.io/badge/Matplotlib-000000?style=flat-square&logo=python&logoColor=white" alt="Matplotlib" />
-        <img src="https://img.shields.io/badge/Zero--Blackout-000000?style=flat-square&logo=fastapi&logoColor=white" alt="Zero Blackout" />
+        <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><img src="https://img.shields.io/badge/PuLP_LP-25344C?style=flat-square&logo=python&logoColor=22D3EE" alt="PuLP" /></a>
+        <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><img src="https://img.shields.io/badge/NumPy-25344C?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" /></a>
+        <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><img src="https://img.shields.io/badge/Pandas-25344C?style=flat-square&logo=pandas&logoColor=22D3EE" alt="Pandas" /></a>
+        <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><img src="https://img.shields.io/badge/Zero--Blackout-25344C?style=flat-square&logo=speedtest&logoColor=white" alt="Zero Blackout" /></a>
       </p>
-      <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><b><code>&gt; RUN REPO ↗</code></b></a>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/microgrid_simulation"><b><code>💻 Repo ↗</code></b></a>
+      </p>
+    </td>
+    <!-- Project 4: Sentinel -->
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaaviyavarshini/Sentinel">
+        <img src="assets/project-sentinel.png" width="100%" alt="Sentinel Autonomous Multi-Cloud Cost Optimization" style="border-radius: 8px; border: 1px solid #25344C;" />
+      </a>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/Sentinel">☁️ Sentinel</a></b>
+      <p><b>Automated multi-cloud cost optimization engine with 0–100 confidence scoring.</b></p>
+      <p>Analyzes 30-day utilization & billing across AWS, GCP, and Azure with rollback snapshots, immutable audit logs, Terraform checks, and rate-limited execution.</p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Sentinel"><img src="https://img.shields.io/badge/Terraform-25344C?style=flat-square&logo=terraform&logoColor=22D3EE" alt="Terraform" /></a>
+        <a href="https://github.com/kaaviyavarshini/Sentinel"><img src="https://img.shields.io/badge/Next.js-25344C?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" /></a>
+        <a href="https://github.com/kaaviyavarshini/Sentinel"><img src="https://img.shields.io/badge/FastAPI-25344C?style=flat-square&logo=fastapi&logoColor=22D3EE" alt="FastAPI" /></a>
+        <a href="https://github.com/kaaviyavarshini/Sentinel"><img src="https://img.shields.io/badge/PostgreSQL-25344C?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
+      </p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Sentinel"><b><code>💻 Repo ↗</code></b></a>
+      </p>
     </td>
   </tr>
 </table>
 
-<!-- ─────────────────────────── GigShield ─────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- ROW 3: PARAMETRIC INSURANCE & WATER COMPUTER VISION -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
 <table>
   <tr>
-    <td width="48%" align="center" valign="middle">
+    <!-- Project 5: GigShield -->
+    <td width="50%" valign="top">
       <a href="https://github.com/kaaviyavarshini/GigShield">
-        <img src="assets/project-gigshield.png" width="100%" alt="GigShield" style="border-radius: 8px;">
+        <img src="assets/project-gigshield.png" width="100%" alt="GigShield Parametric Insurance" style="border-radius: 8px; border: 1px solid #25344C;" />
       </a>
-    </td>
-    <td width="52%" valign="top">
-      <h3>🛡️ GigShield — Parametric Income Insurance for Delivery Workers</h3>
-      <p><code>PARAMETRIC INCOME INSURANCE & REAL-TIME DISBURSEMENTS</code></p>
-      <p>Parametric income protection platform engineered for 100k+ food delivery partners (Swiggy / Zomato). Built for <b>Guidewire DEVTrails</b>: instantly triggers zero-touch UPI claim payouts when extreme weather (rainfall &gt; 35mm/hr, waterlogging, AQI &gt; 300) disrupts shifts, backed by anti-spoofing fraud telemetry.</p>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/GigShield">🛡️ GigShield</a></b>
+      <p><b>Parametric income protection shielding food delivery workers from severe weather shocks.</b></p>
+      <p>Monitors weather, air-quality, and platform signals at 5-minute intervals, triggering automated payouts using calibrated 0.30 / 0.60 fraud-score thresholds.</p>
       <p>
-        <img src="https://img.shields.io/badge/React_18-000000?style=flat-square&logo=react&logoColor=white" alt="React" />
-        <img src="https://img.shields.io/badge/TypeScript-000000?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-        <img src="https://img.shields.io/badge/Tailwind_CSS-000000?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-        <img src="https://img.shields.io/badge/Parametric_Insurance-000000?style=flat-square&logo=shield&logoColor=white" alt="Parametric" />
-        <img src="https://img.shields.io/badge/Zero--Touch_UPI-000000?style=flat-square&logo=googlepay&logoColor=white" alt="UPI" />
+        <a href="https://github.com/kaaviyavarshini/GigShield"><img src="https://img.shields.io/badge/React_18-25344C?style=flat-square&logo=react&logoColor=22D3EE" alt="React" /></a>
+        <a href="https://github.com/kaaviyavarshini/GigShield"><img src="https://img.shields.io/badge/TypeScript-25344C?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+        <a href="https://github.com/kaaviyavarshini/GigShield"><img src="https://img.shields.io/badge/XGBoost-25344C?style=flat-square&logo=scikit-learn&logoColor=22D3EE" alt="XGBoost" /></a>
+        <a href="https://github.com/kaaviyavarshini/GigShield"><img src="https://img.shields.io/badge/Zero--Touch_UPI-25344C?style=flat-square&logo=googlepay&logoColor=white" alt="UPI" /></a>
       </p>
-      <a href="https://github.com/kaaviyavarshini/GigShield"><b><code>&gt; RUN REPO ↗</code></b></a>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/GigShield"><b><code>💻 Repo ↗</code></b></a>
+      </p>
+    </td>
+    <!-- Project 6: Microplastics Detection in Water System -->
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System">
+        <img src="assets/project-microplastics-real.png" width="100%" alt="Microplastics Detection in Water System" style="border-radius: 8px; border: 1px solid #25344C;" />
+      </a>
+      <br /><br />
+      <b><a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System">🔬 Microplastics Water Detection</a></b>
+      <p><b>Automated micro-pollutant classification from optical microscope feeds with 97.4% accuracy.</b></p>
+      <p>Detects and classifies plastic, fiber, and polymer particles from microscope imagery paired with automated Water Quality Index (WQI) alerting.</p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><img src="https://img.shields.io/badge/CNN_97.4%25-25344C?style=flat-square&logo=tensorflow&logoColor=22D3EE" alt="CNN" /></a>
+        <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><img src="https://img.shields.io/badge/Computer_Vision-25344C?style=flat-square&logo=opencv&logoColor=white" alt="CV" /></a>
+        <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><img src="https://img.shields.io/badge/TypeScript-25344C?style=flat-square&logo=typescript&logoColor=22D3EE" alt="TypeScript" /></a>
+        <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><img src="https://img.shields.io/badge/WQI_Alerts-25344C?style=flat-square&logo=speedtest&logoColor=white" alt="WQI" /></a>
+      </p>
+      <p>
+        <a href="https://github.com/kaaviyavarshini/Microplastics-Detection-in-Water-System"><b><code>💻 Repo ↗</code></b></a>
+      </p>
     </td>
   </tr>
 </table>

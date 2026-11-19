@@ -1,41 +1,41 @@
 {
-  "_comment": "Featured repos, in README order.",
+  "_comment": "Featured repos from Kaaviya's resume, in order.",
   "projects": [
     {
-      "repo": "OC-Detect",
-      "name": "OralGuard (OC-Detect)",
-      "description": "AI clinical triage and oncology risk stratification with EfficientNet-B4 morphological feature extraction, Monte Carlo Dropout uncertainty (T=30), and Next.js dashboard.",
-      "image": "assets/project-oc-detect.png"
+      "repo": "Yara",
+      "name": "Yara – Transit Intelligence",
+      "description": "Real-time transit monitoring with live telemetry, ETA prediction, and Kalman-filtered positioning with < 2 s event-to-dashboard latency.",
+      "image": "assets/project-yara.png"
     },
     {
-      "repo": "MindBridge",
-      "name": "MindBridge",
-      "description": "Production-ready mental wellness & recovery platform featuring E2E encrypted peer chat, D3 interactive habit visualizations, audio breathing guides, and Clerk auth.",
-      "image": "assets/project-mindbridge.png"
-    },
-    {
-      "repo": "PranRakshak",
-      "name": "PranRakshak",
-      "description": "Smart IoT worker safety helmet with multi-gas and dust sensing (CH4, CO, PM2.5/PM10), worker localization, vitals monitoring, and offline mesh gateway sync.",
-      "image": "assets/project-pranrakshak.png"
-    },
-    {
-      "repo": "Microplastics-Detection-in-Water-System",
-      "name": "Microplastics Detection in Water",
-      "description": "Real-time computer vision & deep learning pipeline detecting microplastic particles with 97.4% CNN confidence, microscope feed profiling, and WQI alerts.",
-      "image": "assets/project-microplastics-real.png"
+      "repo": "Nexus-Solo",
+      "name": "Nexus Solo",
+      "description": "Multi-agent creator-management system coordinating 5 specialized agents across creator workflows with Creator DNA in 10 Indian languages.",
+      "image": "assets/project-nexus-solo.png"
     },
     {
       "repo": "microgrid_simulation",
-      "name": "MicroGrid Hospital Simulation",
-      "description": "Autonomous hospital microgrid energy orchestration eliminating power gaps using PuLP linear programming optimization and conservative SOC safety invariants.",
+      "name": "MicroGrid Simulator",
+      "description": "Hospital microgrid simulation for resilient power allocation during grid failures; orchestrates a 130 kW solar, 300 kWh battery, and 100 kW diesel generator with PuLP.",
       "image": "assets/project-microgrid-real.png"
+    },
+    {
+      "repo": "Sentinel",
+      "name": "Sentinel",
+      "description": "Cloud cost optimization system analyzing 30-day utilization & billing data with 0–100 confidence scores across AWS, GCP, and Azure.",
+      "image": "assets/project-sentinel.png"
     },
     {
       "repo": "GigShield",
       "name": "GigShield",
-      "description": "Parametric income insurance engine for food delivery workers eliminating weather-related income shocks with automated zero-touch UPI claim disbursements.",
+      "description": "Parametric income-protection system for delivery workers monitoring signals at 5-min intervals with 0.30 / 0.60 fraud thresholds.",
       "image": "assets/project-gigshield.png"
+    },
+    {
+      "repo": "Microplastics-Detection-in-Water-System",
+      "name": "Microplastics Detection in Water System",
+      "description": "Computer-vision pipeline identifying Plastic, Fiber, and Polymer microplastic particles from microscope imagery with 97.4% CNN confidence.",
+      "image": "assets/project-microplastics-real.png"
     }
   ]
 }

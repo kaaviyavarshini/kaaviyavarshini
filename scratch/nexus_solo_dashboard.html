@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexus Solo Multi-Agent Creator Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070B14;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "JetBrains Mono", monospace;
+      color: #E2E8F0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 900px;
+    }
+    .hud-window {
+      width: 1350px;
+      height: 850px;
+      background: #0A101F;
+      border: 1px solid #25344C;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(34, 211, 238, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .titlebar {
+      background: #0D1628;
+      border-bottom: 1px solid #25344C;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .title-text { color: #8291A8; font-size: 13px; letter-spacing: 0.8px; font-weight: 600; }
+    .status-badge {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid #22D3EE;
+      color: #22D3EE;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 8px #22D3EE; display: inline-block; }
+    .content {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr 340px;
+      gap: 20px;
+      flex: 1;
+    }
+    .panel {
+      background: #0D1628;
+      border: 1px solid #25344C;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-hdr {
+      font-size: 12px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1E2D44;
+    }
+    .stat-card {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      padding: 14px;
+      border-radius: 6px;
+    }
+    .stat-lbl { font-size: 11px; color: #8291A8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: #38BDF8; margin-top: 2px; }
+    .agent-card {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      border-left: 3px solid #38BDF8;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .agent-top { display: flex; justify-content: space-between; font-weight: 700; color: #FFFFFF; }
+    .agent-state { color: #28C840; font-size: 11px; font-weight: 700; }
+    .agent-desc { color: #8291A8; font-size: 11px; margin-top: 4px; }
+    .dna-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .dna-box {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .dna-lbl { color: #8291A8; font-weight: 600; }
+    .dna-val { color: #22D3EE; font-weight: 700; margin-top: 2px; }
+    .graph-container {
+      background: #070D1A;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .graph-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(37, 52, 76, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(37, 52, 76, 0.25) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .lang-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .lang-chip {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #38BDF8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .terminal {
+      background: #050811;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      flex: 1;
+      padding: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #A5B4FC;
+      line-height: 1.6;
+      overflow: hidden;
+    }
+    .term-line { margin-bottom: 4px; }
+    .term-time { color: #8291A8; }
+    .term-ok { color: #28C840; }
+    .term-info { color: #22D3EE; }
+    .term-warn { color: #FEBC2E; }
+  </style>
+</head>
+<body>
+  <div class="hud-window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="title-text">NEXUS SOLO // MULTI-AGENT CREATOR MANAGEMENT ARCHITECTURE</div>
+      <div class="status-badge">
+        <span class="pulse"></span>
+        <span>5 LANGGRAPH AGENTS ORCHESTRATED</span>
+      </div>
+    </div>
+    <div class="content">
+      <!-- Col 1: Creator DNA & Language Pipeline -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>CREATOR DNA PROFILE</span>
+          <span>POSTGRESQL / VECTOR</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Active Creator Archetype</div>
+          <div class="stat-val">Tech &middot; Satire</div>
+          <div class="stat-sub">Tone: Dry Wit &middot; Emoji Cadence: 1.8 / tweet</div>
+        </div>
+        <div class="dna-grid">
+          <div class="dna-box">
+            <div class="dna-lbl">Humor Heuristic</div>
+            <div class="dna-val">Self-Deprecating</div>
+          </div>
+          <div class="dna-box">
+            <div class="dna-lbl">Regional Context</div>
+            <div class="dna-val">South Asian (IN)</div>
+          </div>
+          <div class="dna-box">
+            <div class="dna-lbl">Draft Velocity</div>
+            <div class="dna-val">12 posts / hr</div>
+          </div>
+          <div class="dna-box">
+            <div class="dna-lbl">Crisis Threshold</div>
+            <div class="dna-val">&gt; 85% Negative Sen</div>
+          </div>
+        </div>
+        <div class="panel-hdr" style="margin-top: 10px;">
+          <span>MULTILINGUAL PIPELINE (10 LANGUAGES)</span>
+          <span>IN-LOCALIZED</span>
+        </div>
+        <div class="lang-chips">
+          <span class="lang-chip">&check; Tamil (ta)</span>
+          <span class="lang-chip">&check; Hindi (hi)</span>
+          <span class="lang-chip">&check; Telugu (te)</span>
+          <span class="lang-chip">&check; Malayalam (ml)</span>
+          <span class="lang-chip">&check; Kannada (kn)</span>
+          <span class="lang-chip">&check; Bengali (bn)</span>
+          <span class="lang-chip">&check; Marathi (mr)</span>
+          <span class="lang-chip">&check; Gujarati (gu)</span>
+          <span class="lang-chip">&check; Punjabi (pa)</span>
+          <span class="lang-chip">&check; Odia (or)</span>
+        </div>
+      </div>
+
+      <!-- Col 2: LangGraph Orchestration Diagram -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>LANGGRAPH COORDINATION STATE MACHINE</span>
+          <span>REDIS / PUB-SUB</span>
+        </div>
+        <div class="graph-container">
+          <div class="graph-grid"></div>
+          <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; height: 100%; justify-content: space-around;">
+            <div style="display: flex; justify-content: center;">
+              <div style="background: #101B30; border: 2px solid #22D3EE; padding: 10px 20px; border-radius: 8px; text-align: center; box-shadow: 0 0 15px rgba(34,211,238,0.2);">
+                <div style="font-size: 10px; color: #8291A8; font-weight: 700;">SUPERVISOR NODE</div>
+                <div style="font-size: 14px; color: #FFFFFF; font-weight: 800;">Nexus Coordinator</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <div style="background: #101B30; border: 1px solid #25344C; border-left: 3px solid #22D3EE; padding: 12px; border-radius: 6px;">
+                <div style="font-size: 10px; color: #22D3EE; font-weight: 700;">AGENT 01</div>
+                <div style="font-size: 12px; font-weight: 700; color: #FFF;">Trend Radar</div>
+                <div style="font-size: 10px; color: #8291A8; margin-top: 4px;">X, YouTube, Reddit RSS Scraper</div>
+              </div>
+              <div style="background: #101B30; border: 1px solid #25344C; border-left: 3px solid #38BDF8; padding: 12px; border-radius: 6px;">
+                <div style="font-size: 10px; color: #38BDF8; font-weight: 700;">AGENT 02</div>
+                <div style="font-size: 12px; font-weight: 700; color: #FFF;">Crisis Detection</div>
+                <div style="font-size: 10px; color: #8291A8; margin-top: 4px;">Sentiment Anomaly Filter</div>
+              </div>
+              <div style="background: #101B30; border: 1px solid #25344C; border-left: 3px solid #28C840; padding: 12px; border-radius: 6px;">
+                <div style="font-size: 10px; color: #28C840; font-weight: 700;">AGENT 03</div>
+                <div style="font-size: 12px; font-weight: 700; color: #FFF;">Content Generator</div>
+                <div style="font-size: 10px; color: #8291A8; margin-top: 4px;">DNA-calibrated drafting</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 75%; margin: 0 auto;">
+              <div style="background: #101B30; border: 1px solid #25344C; border-left: 3px solid #FEBC2E; padding: 12px; border-radius: 6px;">
+                <div style="font-size: 10px; color: #FEBC2E; font-weight: 700;">AGENT 04</div>
+                <div style="font-size: 12px; font-weight: 700; color: #FFF;">Deal Negotiator</div>
+                <div style="font-size: 10px; color: #8291A8; margin-top: 4px;">Brand contract parsing</div>
+              </div>
+              <div style="background: #101B30; border: 1px solid #25344C; border-left: 3px solid #A5B4FC; padding: 12px; border-radius: 6px;">
+                <div style="font-size: 10px; color: #A5B4FC; font-weight: 700;">AGENT 05</div>
+                <div style="font-size: 12px; font-weight: 700; color: #FFF;">Audience Analytics</div>
+                <div style="font-size: 10px; color: #8291A8; margin-top: 4px;">Retention &amp; CTR clustering</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Live Agent Coordination Logs -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>WORKFLOW EXECUTION</span>
+          <span>FASTAPI / SSE</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Active Agent Status</div>
+          <div class="stat-val">5 / 5 Healthy</div>
+          <div class="stat-sub">Zero deadlock condition across 14 state steps</div>
+        </div>
+        <div class="panel-hdr" style="margin-top: 10px;">
+          <span>COORDINATOR EVENT LOG</span>
+          <span>LANGGRAPH RUNTIME</span>
+        </div>
+        <div class="terminal">
+          <div class="term-line"><span class="term-time">[17:05:10]</span> <span class="term-info">SUPERVISOR</span> received trend signal #T44</div>
+          <div class="term-line"><span class="term-time">[17:05:11]</span> <span class="term-ok">DNA_MATCHER</span> matched creator tone: 94.2%</div>
+          <div class="term-line"><span class="term-time">[17:05:11]</span> <span class="term-info">GEN_AGENT</span> drafted Tamil variant (ta-IN)</div>
+          <div class="term-line"><span class="term-time">[17:05:12]</span> <span class="term-info">GEN_AGENT</span> drafted Hindi variant (hi-IN)</div>
+          <div class="term-line"><span class="term-time">[17:05:13]</span> <span class="term-ok">CRISIS_GUARD</span> sentiment score: +0.72 (SAFE)</div>
+          <div class="term-line"><span class="term-time">[17:05:14]</span> <span class="term-ok">DEAL_PARSER</span> parsed sponsorship PDF in 1.4s</div>
+          <div class="term-line"><span class="term-time">[17:05:15]</span> <span class="term-info">REDIS_STATE</span> synchronized to checkpoint #c19</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

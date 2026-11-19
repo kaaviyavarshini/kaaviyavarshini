@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentinel Autonomous Multi-Cloud Cost Optimization</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070B14;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "JetBrains Mono", monospace;
+      color: #E2E8F0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 900px;
+    }
+    .hud-window {
+      width: 1350px;
+      height: 850px;
+      background: #0A101F;
+      border: 1px solid #25344C;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(34, 211, 238, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .titlebar {
+      background: #0D1628;
+      border-bottom: 1px solid #25344C;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .title-text { color: #8291A8; font-size: 13px; letter-spacing: 0.8px; font-weight: 600; }
+    .status-badge {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid #22D3EE;
+      color: #22D3EE;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 8px #22D3EE; display: inline-block; }
+    .content {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr 340px;
+      gap: 20px;
+      flex: 1;
+    }
+    .panel {
+      background: #0D1628;
+      border: 1px solid #25344C;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-hdr {
+      font-size: 12px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1E2D44;
+    }
+    .stat-card {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      padding: 14px;
+      border-radius: 6px;
+    }
+    .stat-lbl { font-size: 11px; color: #8291A8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: #38BDF8; margin-top: 2px; }
+    .recom-item {
+      background: #101B30;
+      border: 1px solid #1E2D44;
+      border-left: 3px solid #22D3EE;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .recom-top { display: flex; justify-content: space-between; font-weight: 700; color: #FFF; }
+    .recom-score { color: #28C840; font-weight: 800; }
+    .recom-desc { color: #8291A8; font-size: 11px; margin-top: 4px; line-height: 1.4; }
+    .recom-action {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .badge-tf { background: rgba(56, 189, 248, 0.15); color: #38BDF8; padding: 2px 6px; border-radius: 3px; font-weight: 700; }
+    .btn-remedy { background: #22D3EE; color: #070B14; font-weight: 800; border: none; padding: 4px 10px; border-radius: 3px; }
+    .rate-limit-box {
+      background: rgba(254, 188, 46, 0.08);
+      border: 1px solid rgba(254, 188, 46, 0.3);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #FEBC2E;
+    }
+    .terminal {
+      background: #050811;
+      border: 1px solid #1E2D44;
+      border-radius: 6px;
+      flex: 1;
+      padding: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #A5B4FC;
+      line-height: 1.6;
+      overflow: hidden;
+    }
+    .term-line { margin-bottom: 4px; }
+    .term-time { color: #8291A8; }
+    .term-ok { color: #28C840; }
+    .term-info { color: #22D3EE; }
+    .term-warn { color: #FEBC2E; }
+  </style>
+</head>
+<body>
+  <div class="hud-window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="title-text">SENTINEL // AUTONOMOUS MULTI-CLOUD COST OPTIMIZATION (AWS &middot; GCP &middot; AZURE)</div>
+      <div class="status-badge">
+        <span class="pulse"></span>
+        <span>RATE LIMIT: 4 / 10 CHANGES EXECUTED</span>
+      </div>
+    </div>
+    <div class="content">
+      <!-- Col 1: Multi-Cloud Utilization & Savings -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>30-DAY CLOUD AUDIT</span>
+          <span>AWS / GCP / AZURE</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Identified Monthly Waste</div>
+          <div class="stat-val">$4,280 / mo</div>
+          <div class="stat-sub">&darr; 31.4% projected billing reduction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Analyzed Cloud Resources</div>
+          <div class="stat-val">1,248 Nodes</div>
+          <div class="stat-sub">EC2 &middot; RDS &middot; GKE &middot; Azure Blob &middot; EBS</div>
+        </div>
+        <div class="rate-limit-box">
+          <b>&excl; SAFETY GUARDRAIL:</b> Max 10 changes / hour strictly enforced. Rollback snapshot generated prior to any terraform apply.
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Confidence Score Floor</div>
+          <div class="stat-val">&ge; 85 / 100</div>
+          <div class="stat-sub">Strict automated approval gating</div>
+        </div>
+      </div>
+
+      <!-- Col 2: Actionable Recommendations Grid -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>HIGH-CONFIDENCE REMEDIATION PIPELINE</span>
+          <span>CONFIDENCE &gt; 85</span>
+        </div>
+        <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 10px;">
+          <div class="recom-item">
+            <div class="recom-top">
+              <span>AWS EC2 &middot; Rightsizing c5.4xlarge &rarr; c5.xlarge</span>
+              <span class="recom-score">CONF: 96/100</span>
+            </div>
+            <div class="recom-desc">Average CPU &lt; 8.2% across 30 days. P99 memory utilization 14.1 GB. Safe to downscale without latency penalty. Saves $342/mo.</div>
+            <div class="recom-action">
+              <span class="badge-tf">TERRAFORM AUTO-PLAN READY</span>
+              <button class="btn-remedy">APPROVE &amp; SNAPSHOT</button>
+            </div>
+          </div>
+
+          <div class="recom-item">
+            <div class="recom-top">
+              <span>GCP GKE &middot; Idle Node Pool Deprovisioning</span>
+              <span class="recom-score">CONF: 92/100</span>
+            </div>
+            <div class="recom-desc">Preemptible cluster 'staging-us-central1' has 0 pods scheduled for 18 consecutive days. Saves $180/mo.</div>
+            <div class="recom-action">
+              <span class="badge-tf">TERRAFORM AUTO-PLAN READY</span>
+              <button class="btn-remedy">APPROVE &amp; SNAPSHOT</button>
+            </div>
+          </div>
+
+          <div class="recom-item">
+            <div class="recom-top">
+              <span>AWS EBS &middot; Unattached gp3 Volume Cleanup</span>
+              <span class="recom-score">CONF: 99/100</span>
+            </div>
+            <div class="recom-desc">8 volumes unattached for &gt; 45 days. Automated snapshot generated; pending 7-day retention deletion. Saves $96/mo.</div>
+            <div class="recom-action">
+              <span class="badge-tf">SNAPSHOT #vol-08a9f VERIFIED</span>
+              <button class="btn-remedy" style="background: #28C840; color: #FFF;">EXECUTED &check;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Immutable Audit Trail & Terraform Checks -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <span>IMMUTABLE AUDIT LOGS</span>
+          <span>POSTGRESQL / HASHED</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Rollback Snapshots Active</div>
+          <div class="stat-val">100% Guaranteed</div>
+          <div class="stat-sub">Zero-downtime 1-click restore point</div>
+        </div>
+        <div class="panel-hdr" style="margin-top: 10px;">
+          <span>EXECUTION STREAM</span>
+          <span>PORT 8000</span>
+        </div>
+        <div class="terminal">
+          <div class="term-line"><span class="term-time">[17:06:12]</span> <span class="term-info">INGEST</span> 30-day AWS billing CUR downloaded</div>
+          <div class="term-line"><span class="term-time">[17:06:13]</span> <span class="term-ok">ANALYZER</span> confidence score computed: 96/100</div>
+          <div class="term-line"><span class="term-time">[17:06:14]</span> <span class="term-info">TERRAFORM</span> plan generated: -2 resources</div>
+          <div class="term-line"><span class="term-time">[17:06:15]</span> <span class="term-ok">SNAPSHOT</span> pre-remediation EBS snapshot taken</div>
+          <div class="term-line"><span class="term-time">[17:06:16]</span> <span class="term-info">RATE_LIMIT</span> 4/10 changes in current hour</div>
+          <div class="term-line"><span class="term-time">[17:06:17]</span> <span class="term-ok">AUDIT_LEDGER</span> state hash committed to PostgreSQL</div>
+          <div class="term-line"><span class="term-time">[17:06:18]</span> <span class="term-warn">NOTIFY</span> Slack webhook dispatched to #cloud-ops</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
