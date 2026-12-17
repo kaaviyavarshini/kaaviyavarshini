@@ -40,11 +40,12 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 - ☁️ **Semi-Finalist, [AWS AI for Bharat 2026](https://hack2skill.com/event/ai-for-bharat)**: 19,000+ registrations, with **Nexus Solo**.
 - 🚀 **Stage 3, [Guidewire DEVTrails 2026](https://www.guidewire.com/resources/blog/developers/guidewire-devtrails-turns-a-university-hackathon-into-a-real-world-build)**: 18,200+ participants, with **GigShield**.
 - 🛠️ **Round 3 Qualifier, [Vishwakarma Awards '26](https://www.vishwakarma-awards.org/)**: with **[PranRakshak](https://github.com/kaaviyavarshini/PranRakshak)**, built on ESP32-C3 and Raspberry Pi with a 0-ERC PCB and FEA.
+- 🇮🇳 **Finalist, Smart India Hackathon (SIH '25)**.
 - 🎯 **Finalist, Impact Nexus, SSN** (Mar 2026).
 - 🧩 **177+ problems solved on [LeetCode](https://leetcode.com/u/KaaviyaV/)**: data structures & algorithms.
 - 🥉 **3rd Place, Skribbl '26**.
 - 🏅 **Gold Medal, Class XII Physics & Chemistry**.
-- 🌐 Also took part in **Microsoft Imagine Cup '25** and **Smart India Hackathon (SIH '25)**.
+- 🌐 Also took part in **Microsoft Imagine Cup '25**.
 
 ### 💼 Experience
 
@@ -57,7 +58,7 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 - **Sentinel**: multi-cloud cost optimization across AWS, GCP and Azure, with approval workflows, rollback snapshots and a 10 changes/hour limit.
 - **YARA**: real-time transit intelligence from 1 Hz bus telemetry, with < 2 s event-to-dashboard latency.
 - **[GigShield](https://github.com/kaaviyavarshini/GigShield)**: parametric income protection that checks weather, AQI, alert and health signals every 5 minutes, with fraud detection.
-- **Also**: the zero-blackout **[MicroGrid Simulator](https://github.com/kaaviyavarshini/microgrid_simulation)**, an **End-to-End Medical Chatbot** (LLaMA 2 & Pinecone), and a **Text-to-SQL Gemini App**.
+- **[MicroGrid Simulator](https://github.com/kaaviyavarshini/microgrid_simulation)**: zero-blackout power allocation for hospitals during grid outages.
 
 ### 🤝 Leadership
 
