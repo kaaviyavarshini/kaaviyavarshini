@@ -40,9 +40,9 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 - ☁️ **Semi-Finalist, [AWS AI for Bharat 2026](https://hack2skill.com/event/ai-for-bharat)**: 19,000+ registrations, with **Nexus Solo**.
 - 🚀 **Stage 3, [Guidewire DEVTrails 2026](https://www.guidewire.com/resources/blog/developers/guidewire-devtrails-turns-a-university-hackathon-into-a-real-world-build)**: 18,200+ participants, with **GigShield**.
 - 🛠️ **Round 3 Qualifier, [Vishwakarma Awards '26](https://www.vishwakarma-awards.org/)**: with **[PranRakshak](https://github.com/kaaviyavarshini/PranRakshak)**, built on ESP32-C3 and Raspberry Pi with a 0-ERC PCB and FEA.
-- 🇮🇳 **Finalist, Smart India Hackathon (SIH '25)**.
+- 🇮🇳 **Semi-Finalist, Smart India Hackathon (SIH '26)**.
 - 🎯 **Finalist, Impact Nexus, SSN** (Mar 2026).
-- 🧩 **177+ problems solved on [LeetCode](https://leetcode.com/u/KaaviyaV/)**: data structures & algorithms.
+- 🧩 **178+ problems solved on [LeetCode](https://leetcode.com/u/KaaviyaV/)**: data structures & algorithms.
 - 🥉 **3rd Place, Skribbl '26**.
 - 🏅 **Gold Medal, Class XII Physics & Chemistry**.
 - 🌐 Also took part in **Microsoft Imagine Cup '25**.
@@ -55,10 +55,15 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 ### 🤖 What I've built
 
 - **Nexus Solo**: 5 specialized AI agents (*Content, Trend, Crisis, Deal, Analytics*) that personalize *Creator DNA* across 10 Indian languages.
-- **Sentinel**: multi-cloud cost optimization across AWS, GCP and Azure, with approval workflows, rollback snapshots and a 10 changes/hour limit.
+- **[PranRakshak](https://github.com/kaaviyavarshini/PranRakshak)**: smart safety helmet design for mine workers, built to detect toxic gases (CH4, CO, H2S) and send panic and man-down alerts through an offline gateway.
 - **YARA**: real-time transit intelligence from 1 Hz bus telemetry, with < 2 s event-to-dashboard latency.
 - **[GigShield](https://github.com/kaaviyavarshini/GigShield)**: parametric income protection that checks weather, AQI, alert and health signals every 5 minutes, with fraud detection.
 - **[MicroGrid Simulator](https://github.com/kaaviyavarshini/microgrid_simulation)**: zero-blackout power allocation for hospitals during grid outages.
+
+### ⚙️ AI workflows
+
+I build **n8n** workflows that take over repetitive work: invoice processing with Gemini, a LinkedIn content engine, RAG chatbots, web scraping, and tool-calling assistants.  
+Each one links a trigger, an LLM and everyday apps like Google Sheets and Gmail into one hands-off pipeline. [See them on my portfolio](https://kaaviyav.vercel.app/#automations).
 
 ### 🤝 Leadership
 
@@ -76,7 +81,7 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 - **Certifications**: Deep Learning (NPTEL, Jul - Dec 2026) and AI/ML Learning (Internshala, Dec 2025 - Jan 2026).
 
 🌱 **My mission:** Building high-precision, resilient AI applications that solve critical real-world infrastructure, security, and automation challenges.  
-💬 Talk to me about **Agentic Workflows, LLM Orchestration, RAG Architectures & Cloud Systems**!
+💬 **Agentic Workflows, LLM Orchestration, RAG Architectures & Cloud Systems**
 
 <br>
 
@@ -105,13 +110,5 @@ I build multi-agent systems, RAG pipelines, and the full-stack and cloud platfor
 <a href="https://kaaviyav.vercel.app/#work"><img src="assets/puzzle-yara.svg?v=3" width="49%" alt="YARA: Real-time distributed transit intelligence. 1 Hz bus telemetry with Kalman-filtered positioning and live ETAs. Under 2 s from event to dashboard. Route visibility, occupancy bands and delay detection views. Built with Python, FastAPI, NumPy, MQTT, React, Leaflet, SSE, Docker."></a>
 <a href="https://github.com/kaaviyavarshini/GigShield"><img src="assets/puzzle-gigshield.svg?v=3" width="49%" alt="GigShield: Parametric income protection for gig workers. Guidewire DEVTrails Stage 3, 18,200+ participants. Checks weather, AQI, alert and health signals every 5 minutes. Anomaly detection with 0.30 / 0.60 fraud thresholds. Built with TypeScript, React, Node.js, Python, FastAPI, XGBoost, scikit-learn, PostgreSQL."></a>
 <a href="https://kaaviyav.vercel.app/#work"><img src="assets/puzzle-nexus-solo.svg?v=3" width="49%" alt="Nexus Solo: Multi-agent cloud platform for creators. AWS AI for Bharat Semi-Finalist, 19,000+ registrations. 5 specialized agents over PostgreSQL and Redis. Personalizes Creator DNA across 10 Indian languages. Built with Python, LangGraph, FastAPI, PostgreSQL, Redis."></a>
-
-</div>
-
----
-
-<div align="center">
-
-<sub>` Built with precision & passion · @kaaviyavarshini `</sub>
 
 </div>
