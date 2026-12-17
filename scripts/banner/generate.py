@@ -24,6 +24,8 @@ LOGOS = Path(__file__).resolve().parent / "logos"
 DATA = Path(__file__).resolve().parent / "data"
 
 W, H = 1180, 610
+TAB = 26  # how far the jigsaw tabs stick out
+PAD = 18  # extra canvas around the box so the outer tabs fit
 LOOP_SECONDS = 14.2
 INTRO_SECONDS = 3.2
 TRAVELLER_COUNT = 900
@@ -247,6 +249,40 @@ def text_width(text: str, font_size: float) -> float:
     return len(text) * font_size * 0.605
 
 
+def puzzle_edge(x: float, y: float, dx: int, dy: int, length: float, side: int) -> str:
+    """One piece edge from (x, y) along (dx, dy); side +1 is a tab, -1 a socket, 0 flat."""
+    def p(along: float, out: float) -> str:
+        return (f"{num(x + dx * along + dy * out * side)} "
+                f"{num(y + dy * along - dx * out * side)}")
+    if not side:
+        return f"L{p(length, 0)}"
+    m, k = length / 2, TAB
+    return (f"L{p(m - k * .95, 0)}"
+            f"C{p(m - k * .25, 0)} {p(m - k * .35, k * .25)} {p(m - k * .5, k * .45)}"
+            f"C{p(m - k * .85, k * 1.05)} {p(m + k * .85, k * 1.05)} {p(m + k * .5, k * .45)}"
+            f"C{p(m + k * .35, k * .25)} {p(m + k * .25, 0)} {p(m + k * .95, 0)}"
+            f"L{p(length, 0)}")
+
+
+def puzzle_shapes() -> tuple[str, str, str]:
+    """Outlines of the title, portrait and info pieces; shared edges interlock."""
+    left, seam, right = 13, 463, 1167
+    top, bar, bottom = 13, 72, 582
+    title = (f"M{left} {top}" + puzzle_edge(left, top, 1, 0, seam - left, -1)
+             + puzzle_edge(seam, top, 1, 0, right - seam, 1) + f"L{right} {bar}"
+             + puzzle_edge(right, bar, -1, 0, right - seam, 1)
+             + puzzle_edge(seam, bar, -1, 0, seam - left, 1) + "Z")
+    portrait = (f"M{left} {bar}" + puzzle_edge(left, bar, 1, 0, seam - left, -1)
+                + puzzle_edge(seam, bar, 0, 1, bottom - bar, -1)
+                + puzzle_edge(seam, bottom, -1, 0, seam - left, 1)
+                + puzzle_edge(left, bottom, 0, -1, bottom - bar, 1) + "Z")
+    info = (f"M{seam} {bar}" + puzzle_edge(seam, bar, 1, 0, right - seam, -1)
+            + puzzle_edge(right, bar, 0, 1, bottom - bar, 1)
+            + puzzle_edge(right, bottom, -1, 0, right - seam, 1)
+            + puzzle_edge(seam, bottom, 0, -1, bottom - bar, 1) + "Z")
+    return title, portrait, info
+
+
 def animate_values(points: list[np.ndarray], index: int) -> str:
     return ";".join(f"{num(p[index, 0])} {num(p[index, 1])}" for p in points)
 
@@ -271,12 +307,13 @@ def render_svg(
     frames = [source, source, rust, rust, code, code, source]
     opacity_values = "0;0;1;1;1;1;0"
 
+    title_piece, portrait_piece, info_piece = puzzle_shapes()
     parts: list[str] = [
         '<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+        f'width="{W + 2 * PAD}" height="{H + 2 * PAD}" viewBox="{-PAD} {-PAD} {W + 2 * PAD} {H + 2 * PAD}" role="img" '
         'aria-labelledby="title desc">',
         '<title id="title">Kaaviya\'s live system profile</title>',
-        '<desc id="desc">Animated terminal profile with a dithered portrait and '
+        '<desc id="desc">Animated jigsaw-piece terminal profile with a dithered portrait and '
         'autonomous AI systems silhouettes.</desc>',
         "<defs>",
         '<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">'
@@ -288,10 +325,11 @@ def render_svg(
         '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
         '<clipPath id="visualClip"><rect x="49" y="124" width="390" height="414" rx="3"/></clipPath>',
         "</defs>",
-        f'<rect width="{W}" height="{H}" rx="18" fill="{t["bg"]}"/>',
-        f'<rect x="13" y="13" width="1154" height="584" rx="13" fill="{t["panel"]}" '
-        f'stroke="{t["line"]}" filter="url(#shadow)"/>',
-        f'<path d="M13 62H1167" stroke="{t["line"]}"/>',
+        # Three interlocking jigsaw pieces: title strip, portrait, info panel.
+        f'<g filter="url(#shadow)"><path d="{title_piece}" fill="{t["panel"]}"/>'
+        f'<path d="{portrait_piece}{info_piece}" fill="{t["panel2"]}"/></g>',
+        f'<path d="{title_piece}{portrait_piece}{info_piece}" fill="none" '
+        f'stroke="{t["chrome"]}" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>',
         '<circle cx="38" cy="38" r="6" fill="#FF5F57"/>'
         '<circle cx="59" cy="38" r="6" fill="#FEBC2E"/>'
         '<circle cx="80" cy="38" r="6" fill="#28C840"/>',
@@ -299,9 +337,7 @@ def render_svg(
         'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" '
         'letter-spacing=".4">profile.sh --live</text>',
         # Left visual frame.
-        f'<rect x="35" y="88" width="418" height="472" rx="6" fill="{t["panel2"]}" '
-        f'stroke="{t["line"]}"/>',
-        f'<path d="M35 124H453" stroke="{t["line"]}"/>',
+        f'<path d="M49 124H439" stroke="{t["line"]}"/>',
         f'<text x="49" y="111" fill="{t["chrome"]}" '
         'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" '
         'font-weight="700" letter-spacing="1.2">VISUAL.MAP</text>',
@@ -375,9 +411,7 @@ def render_svg(
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">'
             f'PTS {len(portrait):05d} · FS/SERPENTINE</text>',
             # Right information panel.
-            f'<rect x="474" y="88" width="672" height="472" rx="6" fill="{t["panel2"]}" '
-            f'stroke="{t["line"]}"/>',
-            f'<path d="M474 124H1146" stroke="{t["line"]}"/>',
+            f'<path d="M490 124H1130" stroke="{t["line"]}"/>',
             f'<text x="490" y="111" fill="{t["chrome"]}" '
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" '
             'font-weight="700" letter-spacing="1.2">SYSTEM.INFO</text>',
