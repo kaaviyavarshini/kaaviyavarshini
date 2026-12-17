@@ -1,4 +1,4 @@
-"""Draw the tech stack icons on a crumpled-paper background -> assets/tech-stack.svg
+"""Draw each tech stack icon on its own scrap of crumpled paper -> assets/tech-stack.svg
 
 GitHub strips CSS backgrounds from READMEs, so the paper and the icons are
 embedded in one self-contained SVG.
@@ -11,10 +11,12 @@ Needs Pillow (and numpy the first time, if no paper image is saved yet).
 import argparse
 import base64
 import io
+import math
+import random
 from html import escape
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 ICONS = ROOT / "assets/icons"
@@ -45,8 +47,11 @@ STACK = [
     ]),
 ]
 
-W, TOP, ROW, ICON, STEP = 960, 34, 148, 56, 100
-H = TOP + ROW * len(STACK) + 8
+W, TOP, ROW, ICON, STEP = 960, 26, 166, 50, 105
+H = TOP + ROW * len(STACK)
+SCRAP_W, SCRAP_H = 96, 108
+PAPER_W, PAPER_H = 620, 420  # size the paper is drawn at; each scrap shows its own patch
+HEADING = "#7d8590"  # readable on GitHub's light and dark themes
 INK = "#2b2a28"
 FONT = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
 
@@ -95,41 +100,71 @@ def icon_uri(name):
     return uri(data, "image/svg+xml" if name.endswith(".svg") else "image/png")
 
 
+def scrap_outline(rng):
+    """Roughly rectangular outline with uneven, crumpled edges, centred on 0,0."""
+    w, h = SCRAP_W / 2, SCRAP_H / 2
+    pts = []
+    for n in range(26):
+        a = 2 * math.pi * (n + rng.uniform(-.3, .3)) / 26
+        c, s = math.cos(a), math.sin(a)
+        k = (abs(c) ** 7 + abs(s) ** 7) ** (-1 / 7) * rng.uniform(.92, 1)
+        pts.append(f"{w * k * c:.1f} {h * k * s:.1f}")
+    return "M" + "L".join(pts) + "Z"
+
+
 def build():
-    paper = Image.open(PAPER).convert("RGB")
-    paper = ImageOps.fit(paper, (W * 2, H * 2), Image.LANCZOS)  # cover-crop at 2x
+    paper = ImageOps.fit(Image.open(PAPER).convert("RGB"), (PAPER_W * 2, PAPER_H * 2), Image.LANCZOS)
+    paper = ImageEnhance.Contrast(paper).enhance(1.35)
     buf = io.BytesIO()
-    paper.save(buf, "JPEG", quality=80, optimize=True)
+    paper.save(buf, "JPEG", quality=82, optimize=True)
+
+    total = sum(len(items) for _, items in STACK)
+    cols = math.ceil(math.sqrt(total * PAPER_W / PAPER_H))
+    rows = math.ceil(total / cols)
+    rng = random.Random(11)
+    spots = [(c, r) for r in range(rows) for c in range(cols)]
+    rng.shuffle(spots)
 
     names = ", ".join(label for _, items in STACK for label, _ in items)
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="Tech stack: {escape(names)}">',
-        f'<clipPath id="r"><rect width="{W}" height="{H}" rx="14"/></clipPath>',
-        f'<image href="{uri(buf.getvalue(), "image/jpeg")}" width="{W}" height="{H}" '
-        f'clip-path="url(#r)"/>',
-        f'<g font-family="{FONT}" fill="{INK}" text-anchor="middle">',
-    ]
+    defs, out, n = [], [], 0
     for r, (title, items) in enumerate(STACK):
         y = TOP + r * ROW
-        out.append(f'<text x="{W / 2}" y="{y + 8}" font-size="19" font-weight="700">'
-                   f'{escape(title)}</text>')
+        out.append(f'<text x="{W / 2}" y="{y}" font-size="19" font-weight="700" '
+                   f'fill="{HEADING}">{escape(title)}</text>')
         x0 = W / 2 - STEP * (len(items) - 1) / 2
         for i, (label, icon) in enumerate(items):
-            cx, top = x0 + i * STEP, y + 26
+            cx, cy = x0 + i * STEP, y + 16 + SCRAP_H / 2
+            col, row = spots[n]
+            # Centre of this scrap's patch of paper, kept clear of the paper's border.
+            px = 66 + col * (PAPER_W - 132) / (cols - 1)
+            py = 66 + row * (PAPER_H - 132) / (rows - 1)
+            outline = scrap_outline(rng)
+            defs.append(f'<clipPath id="c{n}"><path d="{outline}"/></clipPath>')
+            out.append(
+                f'<g transform="translate({cx:.1f} {cy:.1f}) rotate({rng.uniform(-5, 5):.1f})">'
+                f'<path d="{outline}" transform="translate(1.5 3)" fill="#000" opacity=".28"/>'
+                f'<g clip-path="url(#c{n})"><use href="#paper" x="{-px:.1f}" y="{-py:.1f}"/></g>'
+                f'<path d="{outline}" fill="none" stroke="#a59f93" stroke-width=".8"/></g>')
             if icon:
-                out.append(f'<image href="{icon_uri(icon)}" x="{cx - ICON / 2}" y="{top}" '
+                out.append(f'<image href="{icon_uri(icon)}" x="{cx - ICON / 2}" y="{cy - 39}" '
                            f'width="{ICON}" height="{ICON}"/>')
-            else:
-                size = 24 if len(label) < 5 else 19
-                out.append(f'<text x="{cx}" y="{top + ICON / 2 + size * .36:.1f}" '
-                           f'font-size="{size}" font-weight="800" fill="#1f5f8b">{label}</text>')
-            if icon:
-                out.append(f'<text x="{cx}" y="{top + ICON + 21}" font-size="15" '
+                out.append(f'<text x="{cx}" y="{cy + 33}" font-size="13.5" '
                            f'font-weight="600">{escape(label)}</text>')
-    out.append("</g></svg>\n")
-    OUT.write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+            else:
+                size = 26 if len(label) < 5 else 18
+                out.append(f'<text x="{cx}" y="{cy + size * .36:.1f}" font-size="{size}" '
+                           f'font-weight="800" fill="#1f5f8b">{label}</text>')
+            n += 1
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+        f'aria-label="Tech stack: {escape(names)}">',
+        f'<defs><image id="paper" href="{uri(buf.getvalue(), "image/jpeg")}" '
+        f'width="{PAPER_W}" height="{PAPER_H}"/>', *defs, '</defs>',
+        f'<g font-family="{FONT}" fill="{INK}" text-anchor="middle">', *out, "</g></svg>\n",
+    ]
+    OUT.write_text("\n".join(svg), encoding="utf-8", newline="\n")
+    print(f"wrote {OUT.relative_to(ROOT)}: {n} icons on {n} scraps ({OUT.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":
