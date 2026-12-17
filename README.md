@@ -33,15 +33,49 @@
 ## This is me :)
 
 Hi, I'm **Kaaviya**, an AI Engineer and Autonomous Systems Builder broadcasting from Chennai, India 🇮🇳.  
-I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI security tools that bridge human intent and machine execution.
+I build multi-agent systems, RAG pipelines, and the full-stack and cloud platforms that run them.
 
-- 🎓 **SRM Institute of Science and Technology** — B.Tech CSE with AI Specialization (**CGPA: 9.88**).
-- 🤖 **Multi-Agent Systems Architect** — Built **[Nexus Solo](https://github.com/kaaviyavarshini)**, replacing a 10-person agency with 5 autonomous AI agents (*Content, Trend, Crisis, Deal, Analytics*) using *Creator DNA* ML profiling across 10 Indian languages.
-- 🛡️ **Autonomous Cyber Defense & Safety Systems** — Built **[Sentinel](https://github.com/kaaviyavarshini)** (self-hosted AI threat forensics with Gemma-3 and DBSCAN) and deterministic zero-blackout hospital controllers (**[MicroGrid Simulator](https://github.com/kaaviyavarshini/microgrid_simulation)**). Running Claude Opus 4.6 & Sonnet 4.6 via AWS Bedrock.
-- 🔍 **Clinical & Enterprise GenAI** — Developed production RAG pipelines (**End-to-End Medical Chatbot** with LLaMA 2 & Pinecone) and natural language analytics (**Text-to-SQL Gemini App**).
-- 🏆 **National Recognition** — **AWS AI For Bharat** (*Qualified for Prototype Round, 30+ states*), **Microsoft Imagine Cup '25**, and **Smart India Hackathon (SIH '25)**.
-- 🌱 **My mission:** Building high-precision, resilient AI applications that solve critical real-world infrastructure, security, and automation challenges.
-- 💬 Talk to me about **Agentic Workflows, LLM Orchestration, RAG Architectures & Cyber AI**!
+### 🏆 Achievements
+
+- ☁️ **Semi-Finalist, [AWS AI for Bharat 2026](https://hack2skill.com/event/ai-for-bharat)**: 19,000+ registrations, with **Nexus Solo**.
+- 🚀 **Stage 3, [Guidewire DEVTrails 2026](https://www.guidewire.com/resources/blog/developers/guidewire-devtrails-turns-a-university-hackathon-into-a-real-world-build)**: 18,200+ participants, with **GigShield**.
+- 🛠️ **Round 3 Qualifier, [Vishwakarma Awards '26](https://www.vishwakarma-awards.org/)**: with **[PranRakshak](https://github.com/kaaviyavarshini/PranRakshak)**, built on ESP32-C3 and Raspberry Pi with a 0-ERC PCB and FEA.
+- 🎯 **Finalist, Impact Nexus, SSN** (Mar 2026).
+- 🧩 **177+ problems solved on [LeetCode](https://leetcode.com/u/KaaviyaV/)**: data structures & algorithms.
+- 🥉 **3rd Place, Skribbl '26**.
+- 🏅 **Gold Medal, Class XII Physics & Chemistry**.
+- 🌐 Also took part in **Microsoft Imagine Cup '25** and **Smart India Hackathon (SIH '25)**.
+
+### 💼 Experience
+
+- **Buziness365, AI Full Stack Engineer Intern** (Remote, Dec 2026 - Present): architecting LLM apps and full-stack Python, and building AI automation services and products with cross-disciplinary teams.
+- **BEAUROI, Artificial Intelligence Intern** (On-site, Jun 2026 - Aug 2026): engineered generative AI workflows for an autonomous content studio, with automated pipelines for 4 formats (blogs, social posts, images, thumbnails).
+
+### 🤖 What I've built
+
+- **Nexus Solo**: 5 specialized AI agents (*Content, Trend, Crisis, Deal, Analytics*) that personalize *Creator DNA* across 10 Indian languages.
+- **Sentinel**: multi-cloud cost optimization across AWS, GCP and Azure, with approval workflows, rollback snapshots and a 10 changes/hour limit.
+- **YARA**: real-time transit intelligence from 1 Hz bus telemetry, with < 2 s event-to-dashboard latency.
+- **[GigShield](https://github.com/kaaviyavarshini/GigShield)**: parametric income protection that checks weather, AQI, alert and health signals every 5 minutes, with fraud detection.
+- **Also**: the zero-blackout **[MicroGrid Simulator](https://github.com/kaaviyavarshini/microgrid_simulation)**, an **End-to-End Medical Chatbot** (LLaMA 2 & Pinecone), and a **Text-to-SQL Gemini App**.
+
+### 🤝 Leadership
+
+- **Developer Students Club (DSC), SRM**: Core Team Member, Technical (Sep 2025 - Present).
+- **Chipset, SRM**: Technical Team Member (Sep 2024 - Oct 2024).
+- **Hackcelerate '26**: Technical Team Member for a 24h hackathon with 4,000+ registrations and an INR 1L+ prize.
+- **DEV SUMMIT '26**: Organizer Committee, workshops and summit coordination.
+- **TechnoRally 2.0**: Core Team; designed TechArena and coordinated GeoGuesser & Debugging.
+- **IdeaTech '26** (Marks Idea Round, Debugging Round) and **TechnoRally 1.0** (Pixel Peek, Creative Bytes, Fast Fingers): organizer.
+
+### 🎓 Education & certifications
+
+- **SRM Institute of Science and Technology, Chennai**: B.Tech in Artificial Intelligence (CSE Specialization), 2024 - 2028 (Expected), **CGPA: 9.6/10**.
+- **Sir Sivaswami Kalalaya Senior Secondary School**: Class XII, CBSE (91.2%) and Class X, CBSE (83%).
+- **Certifications**: Deep Learning (NPTEL, Jul - Dec 2026) and AI/ML Learning (Internshala, Dec 2025 - Jan 2026).
+
+🌱 **My mission:** Building high-precision, resilient AI applications that solve critical real-world infrastructure, security, and automation challenges.  
+💬 Talk to me about **Agentic Workflows, LLM Orchestration, RAG Architectures & Cloud Systems**!
 
 <br>
 
@@ -49,49 +83,14 @@ I architect multi-agent systems, intelligent RAG pipelines, and self-hosted AI s
 
 ## my perfect stack
 
-<br>
+<!-- Generated by scripts/techstack/generate.py; edit the list there, then rerun. -->
+<img src="assets/tech-stack.svg" width="100%" alt="Tech stack: Python, Java, C, TypeScript, JavaScript, SQL, HTML, CSS, FastAPI, Node.js, React, Next.js, PostgreSQL, Redis, SQLite, MQTT, Leaflet, PyTorch, TensorFlow, scikit-learn, LangGraph, XGBoost, NumPy, AWS, GCP, Azure, Docker, Terraform, Git, CI/CD">
 
-<p align="center">
-  <a href="https://www.python.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Python.svg" width="42" height="42" alt="Python" title="Python" /></a>&nbsp;&nbsp;
-  <a href="https://www.typescriptlang.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/TypeScript.svg" width="42" height="42" alt="TypeScript" title="TypeScript" /></a>&nbsp;&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/JavaScript.svg" width="42" height="42" alt="JavaScript" title="JavaScript" /></a>&nbsp;&nbsp;
-  <a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/C%2B%2B-%28CPlusPlus%29.svg" width="42" height="42" alt="C++" title="C++" /></a>&nbsp;&nbsp;
-  <a href="https://en.cppreference.com/w/c" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/C.svg" width="42" height="42" alt="C" title="C" /></a>&nbsp;&nbsp;
-  <a href="https://www.java.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Java.svg" width="42" height="42" alt="Java" title="Java" /></a>&nbsp;&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/HTML5.svg" width="42" height="42" alt="HTML5" title="HTML5" /></a>&nbsp;&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/CSS3.svg" width="42" height="42" alt="CSS3" title="CSS3" /></a>&nbsp;&nbsp;
-  <a href="https://www.gnu.org/software/bash" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Bash.svg" width="42" height="42" alt="Bash" title="Bash" /></a>&nbsp;&nbsp;
-  <a href="https://react.dev" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/React.svg" width="42" height="42" alt="React" title="React" /></a>&nbsp;&nbsp;
-  <a href="https://nextjs.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Next.js.png" width="42" height="42" alt="Next.js" title="Next.js" /></a>&nbsp;&nbsp;
-  <a href="https://astro.build" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Astro.svg" width="42" height="42" alt="Astro" title="Astro" /></a>&nbsp;&nbsp;
-  <a href="https://tailwindcss.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg" width="42" height="42" alt="Tailwind CSS" title="Tailwind CSS" /></a>&nbsp;&nbsp;
-  <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Bootstrap.svg" width="42" height="42" alt="Bootstrap" title="Bootstrap" /></a>&nbsp;&nbsp;
-  <a href="https://redux.js.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Redux.svg" width="42" height="42" alt="Redux" title="Redux" /></a>&nbsp;&nbsp;
-  <a href="https://vitejs.dev" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Vite.js.svg" width="42" height="42" alt="Vite" title="Vite" /></a>&nbsp;&nbsp;
-  <a href="https://fastapi.tiangolo.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/FastAPI.svg" width="42" height="42" alt="FastAPI" title="FastAPI" /></a>&nbsp;&nbsp;
-  <a href="https://flask.palletsprojects.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/Flask.png" width="42" height="42" alt="Flask" title="Flask" /></a>&nbsp;&nbsp;
-  <a href="https://streamlit.io" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Streamlit.svg" width="42" height="42" alt="Streamlit" title="Streamlit" /></a>&nbsp;&nbsp;
-  <a href="https://nodejs.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Node.js.svg" width="42" height="42" alt="Node.js" title="Node.js" /></a>&nbsp;&nbsp;
-  <a href="https://www.sqlalchemy.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/SQLAlchemy.svg" width="42" height="42" alt="SQLAlchemy" title="SQLAlchemy" /></a>&nbsp;&nbsp;
-  <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/PostgresSQL.svg" width="42" height="42" alt="PostgreSQL" title="PostgreSQL" /></a>&nbsp;&nbsp;
-  <a href="https://www.mysql.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/MySQL.svg" width="42" height="42" alt="MySQL" title="MySQL" /></a>&nbsp;&nbsp;
-  <a href="https://www.sqlite.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/SQLite.svg" width="42" height="42" alt="SQLite" title="SQLite" /></a>&nbsp;&nbsp;
-  <a href="https://redis.io" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Redis.svg" width="42" height="42" alt="Redis" title="Redis" /></a>&nbsp;&nbsp;
-  <a href="https://www.mongodb.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/MongoDB.svg" width="42" height="42" alt="MongoDB" title="MongoDB" /></a>&nbsp;&nbsp;
-  <a href="https://www.docker.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Docker.svg" width="42" height="42" alt="Docker" title="Docker" /></a>&nbsp;&nbsp;
-  <a href="https://kubernetes.io" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Kubernetes.svg" width="42" height="42" alt="Kubernetes" title="Kubernetes" /></a>&nbsp;&nbsp;
-  <a href="https://aws.amazon.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/AWS.svg" width="42" height="42" alt="AWS" title="AWS" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/features/actions" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/GitHub-Actions.svg" width="42" height="42" alt="GitHub Actions" title="GitHub Actions" /></a>&nbsp;&nbsp;
-  <a href="https://nginx.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/NGINX.svg" width="42" height="42" alt="NGINX" title="NGINX" /></a>&nbsp;&nbsp;
-  <a href="https://www.kernel.org" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Linux.svg" width="42" height="42" alt="Linux" title="Linux" /></a>&nbsp;&nbsp;
-  <a href="https://git-scm.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Git.svg" width="42" height="42" alt="Git" title="Git" /></a>&nbsp;&nbsp;
-  <a href="https://github.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/png-shadow-512/GitHub.png" width="42" height="42" alt="GitHub" title="GitHub" /></a>&nbsp;&nbsp;
-  <a href="https://code.visualstudio.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Visual-Studio-Code-%28VS-Code%29.svg" width="42" height="42" alt="VS Code" title="VS Code" /></a>&nbsp;&nbsp;
-  <a href="https://www.postman.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Postman.svg" width="42" height="42" alt="Postman" title="Postman" /></a>&nbsp;&nbsp;
-  <a href="https://www.figma.com" target="_blank" rel="noreferrer"><img src="https://icon.icepanel.io/Technology/svg/Figma.svg" width="42" height="42" alt="Figma" title="Figma" /></a>
-</p>
+<br><br>
 
-
+<b>Computer science:</b> Data Structures, Algorithms, Object-Oriented Design, Operating Systems, Complexity Analysis, System Design<br>
+<b>Cloud &amp; systems:</b> Distributed Systems, Distributed Storage, Indexing, Query Systems, Microservices, Scalability<br>
+<b>AI &amp; engineering:</b> RAG, Data Mining, CI/CD, Agile, Automation, Optimization, Security
 
 </div>
 
