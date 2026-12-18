@@ -27,7 +27,7 @@ W, H = 1180, 610
 TAB = 26  # how far the jigsaw tabs stick out
 PAD = 18  # extra canvas around the box so the outer tabs fit
 LOOP_SECONDS = 14.2
-INTRO_SECONDS = 2.2
+INTRO_SECONDS = 1.2
 TRAVELLER_COUNT = 260
 SEED = 314159
 
@@ -304,10 +304,10 @@ def render_svg(
     rust = transport(source, logo_points["rust"][:n])
     code = transport(rust, logo_points["code"][:n])
 
-    # Animation timing: portrait (1.5s), rust (1.0s), code (1.5s), transitions (1.3s each) = 7.9s
+    # Animation timing: portrait (1.0s), rust (0.7s), code (1.5s), transitions (1.0s each) = 6.2s
     # Note: stellar symbol from user request is removed from the morph sequence.
-    loop_sec = 7.9
-    times = [0, 1.5, 2.8, 3.8, 5.1, 6.6, 7.9]
+    loop_sec = 6.2
+    times = [0, 1.0, 2.0, 2.7, 3.7, 5.2, 6.2]
     key_times = ";".join(num(v / loop_sec) for v in times)
     key_splines = "0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
     frames = [source, source, rust, rust, code, code, source]
