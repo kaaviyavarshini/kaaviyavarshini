@@ -57,7 +57,7 @@ THEMES = {
         "line": "#25344C",
         "muted": "#8291A8",
         "text": "#DDE7F5",
-        "portrait": "#AA9BEF",
+        "portrait": "#C4B5FD",
         "chrome": "#22D3EE",
         "accent": "#10B981",
         "shadow": "#02050B",
@@ -169,10 +169,15 @@ def portrait_points(theme: str, rng: np.random.Generator) -> np.ndarray:
 
     if theme == "dark":
         lum = np.asarray(ImageOps.grayscale(rgb), dtype=np.float32)
-        prepared = Image.fromarray(np.uint8(np.clip(lum * crop_alpha, 0, 255)), "L")
+        fg_mask = crop_alpha > 0.08
+        # Normalize using foreground percentiles so facial shading stays detailed without blowing out.
+        fg_vals = lum[fg_mask]
+        lo, hi = np.percentile(fg_vals, [2, 99])
+        norm = np.clip((lum - lo) / max(hi - lo, 1.0), 0.0, 1.0)
+        # Lift shadows slightly so dark hair & blazer stay visible against #0D1628, while keeping face shaded.
+        lifted = np.power(norm, 0.72) * 235.0
+        prepared = Image.fromarray(np.uint8(np.clip(lifted * crop_alpha, 0, 255)), "L")
         select_lit = True
-        mask = Image.fromarray(np.uint8((crop_alpha > 0.08) * 255), "L")
-        prepared = ImageOps.equalize(prepared, mask=mask)
     else:
         white = Image.new("RGBA", crop.size, "white")
         white.alpha_composite(crop)
