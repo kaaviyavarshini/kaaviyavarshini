@@ -27,8 +27,8 @@ W, H = 1180, 610
 TAB = 26  # how far the jigsaw tabs stick out
 PAD = 18  # extra canvas around the box so the outer tabs fit
 LOOP_SECONDS = 14.2
-INTRO_SECONDS = 3.2
-TRAVELLER_COUNT = 900
+INTRO_SECONDS = 2.2
+TRAVELLER_COUNT = 260
 SEED = 314159
 
 ROWS = [
@@ -304,11 +304,12 @@ def render_svg(
     rust = transport(source, logo_points["rust"][:n])
     code = transport(rust, logo_points["code"][:n])
 
-    # Animation timing: portrait (3.5s), rust (2.0s), code (2.0s), transitions (1.3s each) = 10.9s
+    # Animation timing: portrait (1.5s), rust (1.0s), code (1.5s), transitions (1.3s each) = 7.9s
     # Note: stellar symbol from user request is removed from the morph sequence.
-    loop_sec = 10.9
-    times = [0, 3.5, 4.8, 6.8, 8.1, 9.6, 10.9]
+    loop_sec = 7.9
+    times = [0, 1.5, 2.8, 3.8, 5.1, 6.6, 7.9]
     key_times = ";".join(num(v / loop_sec) for v in times)
+    key_splines = "0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
     frames = [source, source, rust, rust, code, code, source]
     opacity_values = "0;0;1;1;1;1;0"
 
@@ -350,68 +351,38 @@ def render_svg(
         'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">300×340 / 1-BIT</text>',
         f'<path d="M49 141h12M49 141v12M439 141h-12M439 141v12M49 539h12M49 539v-12'
         f'M439 539h-12M439 539v-12" fill="none" stroke="{t["chrome"]}" opacity=".55"/>',
-        '<g clip-path="url(#visualClip)" shape-rendering="crispEdges">',
-        # Loop layer stays visible at t=0 so first frames show the portrait.
-        '<g opacity="1">',
+        '<g>',
     ]
 
-    # Dense portrait drift: 94 independently noisy bands moving toward centroid.
-    rust_centroid = rust.mean(axis=0)
-    band_ids = rng.integers(0, 94, size=len(portrait))
-    noise = rng.normal(0, 4, size=(94, 2))
-    for band in range(94):
-        pts = portrait[band_ids == band]
-        if not len(pts):
-            continue
-        centroid = pts.mean(axis=0)
-        delta = (rust_centroid - centroid) * 0.18 + noise[band]
-        d = point_path(pts)
-        parts.append(
-            f'<path d="{d}" fill="none" stroke="{t["portrait"]}" stroke-width="1" '
-            'opacity=".94">'
-            f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
-            f'dur="{loop_sec}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="0 0;0 0;{num(delta[0])} {num(delta[1])};'
-            f'{num(delta[0])} {num(delta[1])};0 0;0 0;0 0"/>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_sec}s" '
-            f'repeatCount="indefinite" keyTimes="{key_times}" '
-            'values=".94;.94;0;0;0;0;.94"/></path>'
-        )
+    # Single static portrait layer: GPU-composited opacity fade avoids re-rasterizing 26k segments per frame.
+    portrait_d = point_path(portrait)
+    parts.append(
+        f'<path d="{portrait_d}" fill="none" stroke="{t["portrait"]}" stroke-width="1" '
+        'opacity="0" shape-rendering="crispEdges">'
+        f'<animate attributeName="opacity" begin="0s" dur="{INTRO_SECONDS}s" '
+        'values="0;.94" fill="freeze"/>'
+        f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_sec}s" '
+        f'repeatCount="indefinite" calcMode="spline" keyTimes="{key_times}" keySplines="{key_splines}" '
+        'values=".94;.94;0;0;0;0;.94"/></path>'
+    )
 
-    # Optimal-transport travellers, represented as tiny path squares.
+    # Optimal-transport travellers using fast <rect> primitives under one spline-eased opacity animation.
+    parts.append(
+        f'<g opacity="0"><animate attributeName="opacity" begin="{INTRO_SECONDS}s" '
+        f'dur="{loop_sec}s" repeatCount="indefinite" calcMode="spline" '
+        f'keyTimes="{key_times}" keySplines="{key_splines}" values="{opacity_values}"/>'
+    )
     for i in range(n):
         positions = animate_values(frames, i)
         parts.append(
-            f'<path d="M-.65-.65h1.3v1.3h-1.3z" fill="{t["portrait"]}">'
+            f'<rect x="-1" y="-1" width="2" height="2" fill="{t["portrait"]}">'
             f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
-            f'dur="{loop_sec}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="{positions}"/>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_sec}s" '
-            f'repeatCount="indefinite" calcMode="linear" keyTimes="{key_times}" '
-            f'values="{opacity_values}"/></path>'
+            f'dur="{loop_sec}s" repeatCount="indefinite" calcMode="spline" '
+            f'keyTimes="{key_times}" keySplines="{key_splines}" values="{positions}"/></rect>'
         )
-    parts.append("</g>")
-
-    # One-shot scattered intro: sixty random, interleaved point groups.
-    intro_ids = rng.integers(0, 60, size=len(portrait))
-    order = rng.permutation(60)
-    starts = np.empty(60)
-    starts[order] = np.linspace(0.05, 1.2, 60)
-    for group in range(60):
-        pts = portrait[intro_ids == group]
-        if not len(pts):
-            continue
-        parts.append(
-            f'<path d="{point_path(pts)}" fill="none" stroke="{t["portrait"]}" '
-            'stroke-width="1" opacity="0">'
-            f'<animate attributeName="opacity" begin="{num(starts[group])}s" dur=".8s" '
-            'values="0;1" fill="freeze"/>'
-            '<animate attributeName="opacity" begin="3.08s" dur=".12s" values="1;0" fill="freeze"/>'
-            "</path>"
-        )
+    parts.append("</g></g>")
     parts.extend(
         [
-            "</g>",
             f'<text x="58" y="551" fill="{t["muted"]}" '
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">'
             f'PTS {len(portrait):05d} · FS/SERPENTINE</text>',
